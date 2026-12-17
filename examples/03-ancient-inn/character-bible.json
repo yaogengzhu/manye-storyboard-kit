@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "project": "雨夜古风客栈",
+  "artStyle": "gufeng",
+  "characters": [
+    {
+      "id": "shen_guzhou",
+      "name": "沈孤舟",
+      "aliases": ["黑衣剑客", "客官", "他"],
+      "role": "protagonist",
+      "fixedTraits": {
+        "ageGender": "28岁冷峻男性剑客",
+        "hair": "墨黑长发高束，头戴宽檐竹编斗笠（垂半透明黑纱）",
+        "appearance": "剑眉星目，下颌线条凌厉，神色寡言冷冽",
+        "outfit": "玄黑色窄袖锦衣劲装，银纹护腕，深青色暗纹披风（肩部微湿）",
+        "signatureProps": ["缠着旧白布的古剑", "竹编黑纱斗笠"],
+        "colorPalette": ["#1A1D24", "#324A5F", "#C8C6C0", "#A68A64"]
+      },
+      "promptTag": "28yo Chinese wuxia swordsman, dark black narrow-sleeve martial robes with silver bracers, damp dark slate cloak, wide bamboo hat with sheer black veil, carrying a long sword wrapped in worn white cloth",
+      "negativeTraits": ["modern clothes", "missing bamboo hat", "golden shiny armor", "short modern haircut"]
+    },
+    {
+      "id": "su_wan",
+      "name": "苏晚",
+      "aliases": ["掌柜娘", "红衣掌柜"],
+      "role": "supporting",
+      "fixedTraits": {
+        "ageGender": "26岁明艳古风女掌柜",
+        "hair": "乌黑发髻斜插一支素银梅花步摇，耳侧垂两缕碎发",
+        "appearance": "柳叶眉含笑，眼尾微挑，气场从容精明",
+        "outfit": "绯红色交领宽袖襦裙，腰系墨绿织锦腰带",
+        "signatureProps": ["檀木算盘", "青瓷茶盏"],
+        "colorPalette": ["#A4243B", "#273E35", "#E8D8C4"]
+      },
+      "promptTag": "26yo Chinese ancient innkeeper woman, crimson cross-collar hanfu robe with dark green brocade sash, black updo hair with silver plum blossom hairpin, poised knowing smile",
+      "negativeTraits": ["modern makeup", "blue dress", "missing hairpin"]
+    }
+  ]
+}

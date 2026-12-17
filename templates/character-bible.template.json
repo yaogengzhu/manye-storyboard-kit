@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "project": "你的故事/章节标题",
+  "artStyle": "webtoon",
+  "characters": [
+    {
+      "id": "lead_character",
+      "name": "主角名称",
+      "aliases": ["我"],
+      "role": "protagonist",
+      "fixedTraits": {
+        "ageGender": "年龄段与性别",
+        "hair": "固定发型、长度与发色",
+        "appearance": "固定五官与视觉辨识点",
+        "outfit": "固定服装款式与主配色",
+        "signatureProps": ["随身标志道具"],
+        "colorPalette": ["#222222", "#E76F51", "#F4F1DE"]
+      },
+      "promptTag": "Concise English character anchor tag injected into every panel prompt",
+      "negativeTraits": ["wrong hair length", "outfit color drift"],
+      "referenceImage": ""
+    }
+  ]
+}

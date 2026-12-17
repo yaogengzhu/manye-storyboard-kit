@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "project": "火柴人职场日常：就改一个按钮",
+  "artStyle": "stickman",
+  "characters": [
+    {
+      "id": "a_zhe",
+      "name": "阿哲",
+      "aliases": ["他", "打工人"],
+      "role": "protagonist",
+      "fixedTraits": {
+        "ageGender": "极简火柴人打工人",
+        "hair": "头顶三根翘起的呆毛",
+        "appearance": "纯白圆形火柴人头，戴粗黑框眼镜，表情极度夸张生动",
+        "outfit": "黑色粗线条火柴人身体，胸前挂一条亮红色短领带（唯一彩色识别锚点）",
+        "signatureProps": ["红色领带", "笔记本电脑", "冰美式咖啡杯"],
+        "colorPalette": ["#111111", "#FFFFFF", "#E63946", "#A8DADC"]
+      },
+      "promptTag": "expressive minimalist stickman character with three tufts of hair on top, thick black glasses, and a bright red tie as signature accent, bold black ink outlines on clean light background",
+      "negativeTraits": ["realistic human face", "missing glasses", "missing red tie", "cluttered realistic office"]
+    },
+    {
+      "id": "boss_bubble",
+      "name": "需求方头像",
+      "aliases": ["甲方", "群消息"],
+      "role": "antagonist",
+      "fixedTraits": {
+        "ageGender": "戴领结的火柴人头像",
+        "hair": "极简光头圆脑袋",
+        "appearance": "永远挂着礼貌微笑弧度的火柴人头像",
+        "outfit": "简洁蓝色领结标志",
+        "signatureProps": ["聊天弹窗气泡"],
+        "colorPalette": ["#111111", "#457B9D", "#FFFFFF"]
+      },
+      "promptTag": "minimalist stickman avatar inside a chat popup bubble, wearing a small blue bow tie with a permanently polite smile",
+      "negativeTraits": ["photorealistic person", "complex background"]
+    }
+  ]
+}

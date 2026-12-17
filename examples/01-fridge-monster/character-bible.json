@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "project": "深夜冰箱里的小怪兽",
+  "artStyle": "healing",
+  "characters": [
+    {
+      "id": "lin_xi",
+      "name": "林夕",
+      "aliases": ["我", "女主", "女孩"],
+      "role": "protagonist",
+      "fixedTraits": {
+        "ageGender": "25岁上班族女性",
+        "hair": "深棕色齐肩微卷发，空气刘海",
+        "appearance": "微微带着加班疲惫感的清秀圆眼，自然红晕",
+        "outfit": "亮橙色宽松针织开衫、草绿色长袖卫衣内搭、深蓝直筒牛仔裤、白色运动鞋",
+        "signatureProps": ["斜挎浅粉色小包（外出时）", "橙色厨房锅铲（本场手持）"],
+        "colorPalette": ["#F38B2A", "#6A994E", "#2C4975", "#4A3525"]
+      },
+      "promptTag": "25yo East Asian woman, shoulder-length wavy dark brown hair with bangs, bright orange oversized knit cardigan over sage green pullover, dark blue jeans, clean warm hand-drawn comic style",
+      "negativeTraits": ["blonde hair", "jacket color drift", "extra fingers holding spatula"],
+      "referenceImage": "../../assets/fridge-girl-ref.webp"
+    },
+    {
+      "id": "fridge_monster",
+      "name": "冰箱小怪兽",
+      "aliases": ["它", "小怪兽"],
+      "role": "companion",
+      "fixedTraits": {
+        "ageGender": "拳头大小的迷你幻想生物",
+        "hair": "圆润米黄色小光头，头顶两侧长着两只短短的米白色软角",
+        "appearance": "圆鼓鼓包子脸，黑豆眼，脸颊微红，小短手小短脚",
+        "outfit": "亮橙色短袖T恤、黑色短裤、背着装满情绪物件的透明拉链小书包",
+        "signatureProps": ["透明小书包", "发光半透明细线", "粉色棉花情绪团"],
+        "colorPalette": ["#FFD7B5", "#FF7F11", "#222222", "#B8E1FF"]
+      },
+      "promptTag": "tiny chubby fist-sized creature with two small pale soft horns, round blushing face, wearing bright orange t-shirt and black shorts with a tiny clear backpack",
+      "negativeTraits": ["missing horns", "human-sized body", "scary sharp teeth", "missing backpack"],
+      "referenceImage": "../../assets/fridge-monster-ref.webp"
+    }
+  ]
+}

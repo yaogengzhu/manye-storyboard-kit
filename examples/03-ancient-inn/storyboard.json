@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "title": "雨夜古风客栈（武侠张力 6 镜示范）",
+  "genre": "gufeng",
+  "stylePreset": "gufeng",
+  "aspectRatio": "3:4",
+  "characterBible": "./character-bible.json",
+  "shots": [
+    {
+      "shotId": 1,
+      "sourceText": "暴雨拍打着青石驿馆的窗棂。黑衣剑客沈孤舟推门而入，斗笠边缘滴着水",
+      "narrativeGoal": "建立风雨孤馆的古风肃杀氛围与主角出场气场",
+      "cameraShot": "大远景（客栈大堂深处向门口逆光构图）",
+      "characters": ["shen_guzhou"],
+      "sceneState": "木门大开，门外电光与暴雨斜劈入内，室内昏黄灯笼摇曳；沈孤舟立于门槛逆光剪影，斗笠滴水",
+      "singleAction": "沈孤舟推开驿馆木门踏入昏黄灯火之中",
+      "dialogue": [
+        { "speaker": "拟声", "type": "sfx", "text": "哗啦——" }
+      ],
+      "continuityCheck": "首镜建置：木门位于背景中央，室内为暖黄灯笼光，门外为冷蓝雨夜；沈孤舟戴竹编黑纱斗笠、着玄黑劲装持白布裹剑。"
+    },
+    {
+      "shotId": 2,
+      "sourceText": "将一柄缠着旧白布的长剑横放在木桌上。",
+      "narrativeGoal": "强调核心道具白布古剑，暗示角色隐藏锋芒",
+      "cameraShot": "近景特写（微俯拍桌面）",
+      "characters": ["shen_guzhou"],
+      "sceneState": "粗糙深色实木桌面上水渍未干，一双戴银纹护腕的手将旧白布缠绕的长剑稳稳横放",
+      "singleAction": "沈孤舟将缠着旧白布的长剑横放于木桌中央",
+      "dialogue": [],
+      "continuityCheck": "延续沈孤舟玄黑窄袖与银纹护腕，白布裹剑与第 1 镜一致，桌面位于灯笼暖光照耀区域。"
+    },
+    {
+      "shotId": 3,
+      "sourceText": "柜台后的红衣掌柜娘苏晚抬眼一笑：“客官这把剑，今夜怕是不太安分。”",
+      "narrativeGoal": "引入第二角色，点破危机暗涌",
+      "cameraShot": "中近景（柜台正面微侧拍）",
+      "characters": ["su_wan"],
+      "sceneState": "苏晚身处温暖烛光柜台后，右手轻搭檀木算盘，抬眸含笑望向大堂方向",
+      "singleAction": "苏晚从算盘后抬眼微笑开口试探",
+      "dialogue": [
+        { "speaker": "苏晚", "type": "speech", "text": "客官这把剑，今夜怕是不太安分。" }
+      ],
+      "continuityCheck": "同一古风客栈暖黄烛光色调，苏晚绯红交领襦裙、银梅花步摇与墨绿腰带清晰稳定，视线朝向大堂木桌。"
+    },
+    {
+      "shotId": 4,
+      "sourceText": "沈孤舟抬指轻压剑柄，斗笠阴影下目光冷冽：“我只借宿一晚，不问江湖事。”",
+      "narrativeGoal": "展现男主克制而戒备的性格底色",
+      "cameraShot": "低角度近景（斗笠檐下仰拍）",
+      "characters": ["shen_guzhou"],
+      "sceneState": "竹编斗笠投下深色阴影，仅露出寒星般双眸与棱角下颌，食中二指轻按白布剑柄",
+      "singleAction": "沈孤舟抬指轻压桌面剑柄冷声回应",
+      "dialogue": [
+        { "speaker": "沈孤舟", "type": "speech", "text": "我只借宿一晚，不问江湖事。" }
+      ],
+      "continuityCheck": "延续第 2 镜木桌与白布长剑位置，竹编斗笠、银纹护腕与玄黑劲装未变，光线保持暖暗对比。"
+    },
+    {
+      "shotId": 5,
+      "sourceText": "话音未落，门外雷声炸响，一支黑羽冷箭破窗钉入他面前的桌面",
+      "narrativeGoal": "突发动作打断对话，瞬间拉满冲突高潮",
+      "cameraShot": "动态斜角特写（木窗破木屑与桌面同框）",
+      "characters": ["shen_guzhou"],
+      "sceneState": "冷白闪电瞬时劈亮大堂，窗纸碎裂木屑飞溅，一支黑羽长箭斜插木桌，距离白布长剑仅寸许",
+      "singleAction": "黑羽冷箭破窗斜钉入沈孤舟面前的木桌",
+      "dialogue": [
+        { "speaker": "拟声", "type": "sfx", "text": "轰隆！咄——" }
+      ],
+      "continuityCheck": "延续第 4 镜同一木桌与白布长剑，闪电冷光短暂覆盖原本灯笼暖光，沈孤舟玄黑衣袖位于画面近侧未退半步。"
+    },
+    {
+      "shotId": 6,
+      "sourceText": "箭尾嗡嗡作响。",
+      "narrativeGoal": "以静制动留悬念，形成章末强钩子",
+      "cameraShot": "极致前景特写（焦点在震颤黑羽，后景虚化剑客双眸）",
+      "characters": ["shen_guzhou"],
+      "sceneState": "前景黑羽箭尾高频震颤带出微弱残影，后景斗笠阴影下的沈孤舟眼神骤冷、拇指微微顶开一寸剑鞘",
+      "singleAction": "震颤的黑羽箭尾前，沈孤舟拇指微推剑鞘准备出剑",
+      "dialogue": [
+        { "speaker": "拟声", "type": "sfx", "text": "嗡——" }
+      ],
+      "continuityCheck": "严格承接第 5 镜插在桌上的黑羽箭位置与白布裹剑，玄黑劲装与竹编斗笠保持完整一致。"
+    }
+  ]
+}

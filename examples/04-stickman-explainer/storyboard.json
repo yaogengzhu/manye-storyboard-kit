@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "title": "火柴人职场推文：就改一个按钮（6 镜示范）",
+  "genre": "stickman-explainer",
+  "stylePreset": "stickman",
+  "aspectRatio": "9:16",
+  "characterBible": "./character-bible.json",
+  "shots": [
+    {
+      "shotId": 1,
+      "sourceText": "周一早上九点，产品经理阿哲满怀希望地打开电脑，心想今天一定能准点下班。",
+      "narrativeGoal": "建立元气立 Flag 开场，为反转铺垫",
+      "cameraShot": "中景（正面平拍工位）",
+      "characters": ["a_zhe"],
+      "sceneState": "背景墙挂着指向 9:00 的极简时钟，阿哲眼里冒着闪亮星星，双手元气打开笔记本电脑",
+      "singleAction": "阿哲满眼星光地打开办公桌上的笔记本电脑",
+      "dialogue": [
+        { "speaker": "阿哲", "type": "thought", "text": "今天一定准点下班！" }
+      ],
+      "continuityCheck": "首镜建置：极简白底工位，阿哲戴黑框眼镜、头顶三根呆毛、系红领带，墙上时钟指向 9:00。"
+    },
+    {
+      "shotId": 2,
+      "sourceText": "九点零五分，群里弹出一条消息：“临时插个小需求，就改一个按钮颜色，不耽误你下班吧？”",
+      "narrativeGoal": "抛出经典“小需求”诱饵",
+      "cameraShot": "屏幕弹窗特写（斜角放大气泡）",
+      "characters": ["boss_bubble"],
+      "sceneState": "画面中央弹出醒目聊天消息弹窗，带蓝色领结的礼貌微笑火柴人头像旁带红色未读角标",
+      "singleAction": "电脑屏幕正中弹出带微笑头像的临时需求消息",
+      "dialogue": [
+        { "speaker": "需求方头像", "type": "speech", "text": "就改个按钮颜色，不耽误你下班吧？" }
+      ],
+      "continuityCheck": "承接第 1 镜笔记本电脑屏幕，保持粗黑手绘线条与红蓝极简点缀色。"
+    },
+    {
+      "shotId": 3,
+      "sourceText": "阿哲刚敲下“没问题”",
+      "narrativeGoal": "制造天真答应的喜剧铺垫",
+      "cameraShot": "中近景（侧面快节奏敲键盘）",
+      "characters": ["a_zhe"],
+      "sceneState": "阿哲比着大拇指轻松微笑，手指干脆利落敲下回车键",
+      "singleAction": "阿哲轻松微笑敲下回复并比出大拇指",
+      "dialogue": [
+        { "speaker": "阿哲", "type": "speech", "text": "小事，没问题！" }
+      ],
+      "continuityCheck": "延续阿哲三根呆毛、黑框眼镜与红领带特征，背景保持干净留白。"
+    },
+    {
+      "shotId": 4,
+      "sourceText": "屏幕瞬间弹出十二条追评：“顺便把登录流程也重构一下吧，逻辑其实差不多。”",
+      "narrativeGoal": "视觉化“需求雪崩”核心笑点",
+      "cameraShot": "夸张俯冲中景（速度线满屏压迫）",
+      "characters": ["a_zhe", "boss_bubble"],
+      "sceneState": "十几个带蓝领结头像的消息气泡像雪崩一样从屏幕冲出来将阿哲吹得呆毛竖直、眼镜滑落",
+      "singleAction": "密密麻麻的追评弹窗扑面冲向震惊后仰的阿哲",
+      "dialogue": [
+        { "speaker": "需求方头像", "type": "speech", "text": "顺便把登录流程也重构一下，差不多！" }
+      ],
+      "continuityCheck": "延续阿哲红领带、黑框眼镜与蓝领结弹窗视觉锚点，情绪从轻松瞬间切至炸毛震惊。"
+    },
+    {
+      "shotId": 5,
+      "sourceText": "晚上十点，办公室只剩一盏台灯。阿哲端着第三杯冰美式",
+      "narrativeGoal": "用时间与光线强烈反差拉满喜剧荒诞感",
+      "cameraShot": "远景（暗底孤灯聚光构图）",
+      "characters": ["a_zhe"],
+      "sceneState": "背景切换为深灰深夜，墙上时钟指向 22:00，一盏孤单台灯照在工位，桌上已摆着两个空咖啡杯，阿哲举着第三杯冰美式双目无神",
+      "singleAction": "阿哲在孤单台灯下麻木举起第三杯冰美式",
+      "dialogue": [
+        { "speaker": "旁白", "type": "narration", "text": "晚上十点 · 第三杯冰美式" }
+      ],
+      "continuityCheck": "同一工位与墙上时钟位置（由 9:00 变为 22:00），阿哲红领带微歪、黑框眼镜下添两道极简黑眼圈。"
+    },
+    {
+      "shotId": 6,
+      "sourceText": "面无表情地把桌面壁纸换成了“明天一定准点下班”。",
+      "narrativeGoal": "首尾呼应的黑色幽默收尾，引发读者转发共鸣",
+      "cameraShot": "过肩近景（聚焦电脑屏幕大字壁纸）",
+      "characters": ["a_zhe"],
+      "sceneState": "前景阿哲红领带背影与微微耸肩，电脑屏幕正中展示醒目手写大字“明天一定准点下班”",
+      "singleAction": "阿哲面无表情将电脑壁纸设为“明天一定准点下班”",
+      "dialogue": [
+        { "speaker": "拟声", "type": "sfx", "text": "咔哒（设置成功）" }
+      ],
+      "continuityCheck": "延续第 5 镜深夜台灯光影、空咖啡杯与阿哲三根呆毛背影，文案与第 1 镜形成闭环呼应。"
+    }
+  ]
+}

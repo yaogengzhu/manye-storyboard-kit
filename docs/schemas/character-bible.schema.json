@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yaogengzhu.github.io/manye-storyboard-kit/schemas/character-bible.schema.json",
+  "title": "Manye Character Bible",
+  "description": "Separates immutable visual identity (fixedTraits) from mutable per-panel states (defaultState) to prevent AI character drift across sequential comic panels.",
+  "type": "object",
+  "required": ["version", "project", "characters"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Story or chapter title"
+    },
+    "artStyle": {
+      "type": "string",
+      "description": "Optional global art style preset name or custom style description"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "fixedTraits"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$",
+            "description": "Stable lowercase identifier referenced in storyboard shots"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Display name used in dialogue and scripts"
+          },
+          "aliases": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Alternative names or pronouns used in source fiction"
+          },
+          "role": {
+            "type": "string",
+            "description": "Narrative role, e.g. protagonist, companion, antagonist"
+          },
+          "fixedTraits": {
+            "type": "object",
+            "required": ["appearance", "outfit"],
+            "description": "Visual anchors that stay constant unless explicitly changed by plot",
+            "properties": {
+              "ageGender": { "type": "string" },
+              "appearance": { "type": "string", "minLength": 2 },
+              "hair": { "type": "string" },
+              "outfit": { "type": "string", "minLength": 2 },
+              "signatureProps": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "colorPalette": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          },
+          "promptTag": {
+            "type": "string",
+            "description": "Concise visual prompt phrase injected into every panel containing this character"
+          },
+          "negativeTraits": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Common AI drift errors to guard against (e.g. wrong hair length, missing horns)"
+          },
+          "referenceImage": {
+            "type": "string",
+            "description": "Relative path or URL to character turnaround reference image"
+          }
+        }
+      }
+    }
+  }
+}

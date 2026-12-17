@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "title": "深夜冰箱里的小怪兽（第 1 场）",
+  "genre": "healing",
+  "stylePreset": "healing",
+  "aspectRatio": "3:4",
+  "characterBible": "./character-bible.json",
+  "shots": [
+    {
+      "shotId": 1,
+      "sourceText": "搬家第三天深夜，我打开冰箱，看见一只拳头大、长着两只软角的小怪兽正盘腿坐在冷藏格里。",
+      "narrativeGoal": "建立深夜厨房环境与反差萌初次相遇",
+      "cameraShot": "中远景（厨房侧后方视角，冰箱冷光照亮人物）",
+      "characters": ["lin_xi", "fridge_monster"],
+      "sceneState": "昏暗出租屋厨房，浅蓝色冰箱门敞开，冷藏格散出清冷白光；林夕站在左侧略显错愕，小怪兽盘腿坐在中层隔板",
+      "singleAction": "林夕拉着冰箱门僵住，低头打量冷藏格里的小怪兽",
+      "dialogue": [
+        { "speaker": "旁白", "type": "narration", "text": "搬家第三天深夜，我发现冰箱里住着一只小怪兽。" }
+      ],
+      "continuityCheck": "首镜建置：浅蓝色冰箱位于画面右侧，林夕站在画面左侧面向冰箱，身穿橙色开衫与绿色内搭；小怪兽盘腿坐在中层隔板。"
+    },
+    {
+      "shotId": 2,
+      "sourceText": "我顺手抄起灶台上的橙色锅铲指着它，让它解释。",
+      "narrativeGoal": "展示女主从错愕转为质问的幽默反应",
+      "cameraShot": "双人中景（厨房正面平拍）",
+      "characters": ["lin_xi", "fridge_monster"],
+      "sceneState": "林夕眉头微皱一脸严肃，右手高举橙色锅铲指向冰箱内；小怪兽嘴里叼着淡蓝微光细线微微愣住",
+      "singleAction": "林夕举起橙色锅铲指着冰箱里的小怪兽质问",
+      "dialogue": [
+        { "speaker": "旁白", "type": "narration", "text": "我拿锅铲指着它，让它解释。" }
+      ],
+      "continuityCheck": "延续第 1 镜左人右冰箱站位、林夕橙色开衫与绿内搭不变，小怪兽仍坐在同一层冷藏格且背着透明小书包。"
+    },
+    {
+      "shotId": 3,
+      "sourceText": "它不紧不慢地从冷藏格里拽出一根发着淡蓝微光的半透明细线，嚼了两口说：“你白天想跟同事说，别把所有活都推给你。”",
+      "narrativeGoal": "揭示小怪兽以“没说出口的情绪”为食的核心设定",
+      "cameraShot": "过肩近景（左侧入画女主指尖，焦点落在小怪兽）",
+      "characters": ["lin_xi", "fridge_monster"],
+      "sceneState": "前景左侧仅露出林夕绿袖口与伸出的手指；小怪兽盘腿坐着，双手拉着发光淡蓝细线放进嘴边，表情略带委屈",
+      "singleAction": "小怪兽双手扯着淡蓝色发光细线边嚼边开口回应",
+      "dialogue": [
+        { "speaker": "冰箱小怪兽", "type": "speech", "text": "你白天想跟同事说，别把所有活都推给你。" }
+      ],
+      "continuityCheck": "延续第 2 镜冰箱冷光背景与淡蓝细线道具，林夕绿袖口与橙开衫边缘保留在画面左侧，小怪兽软角与透明书包清晰一致。"
+    },
+    {
+      "shotId": 4,
+      "sourceText": "我愣住了。",
+      "narrativeGoal": "留出情绪停顿，放大被戳中心事的瞬间",
+      "cameraShot": "人物面部特写",
+      "characters": ["lin_xi"],
+      "sceneState": "林夕瞳孔微微收缩，原本严肃的眉头松动，手中锅铲略微放低，冰箱冷光映在半边脸颊",
+      "singleAction": "林夕听完后怔在原地微微垂眼",
+      "dialogue": [
+        { "speaker": "拟声", "type": "sfx", "text": "愣……" }
+      ],
+      "continuityCheck": "延续前镜冰箱方向打来的左侧冷光，深棕齐肩微卷发、橙色开衫领口与绿色内搭保持完全一致。"
+    },
+    {
+      "shotId": 5,
+      "sourceText": "它接着又从透明小书包里掏出一团粉色棉花糖似的云：“没说，攒成这个了。”",
+      "narrativeGoal": "用柔软温暖的视觉符号推进治愈情绪",
+      "cameraShot": "中近景（三人式情绪构图，小怪兽居于画面中央）",
+      "characters": ["lin_xi", "fridge_monster"],
+      "sceneState": "小怪兽左手高举一团蓬松柔软的粉色棉花，神情认真；画面左侧林夕侧脸凝视粉色棉花，氛围由冷转暖",
+      "singleAction": "小怪兽举起一团粉色棉花递向林夕展示",
+      "dialogue": [
+        { "speaker": "冰箱小怪兽", "type": "speech", "text": "没说，攒成这个了。" }
+      ],
+      "continuityCheck": "延续林夕橙开衫绿内搭与小怪兽橙T恤黑短裤，淡蓝细线已收起，新道具粉色棉花由小怪兽单手持有。"
+    },
+    {
+      "shotId": 6,
+      "sourceText": "“还有，你妈问你最近好不好，你说挺好。其实想她了。”",
+      "narrativeGoal": "情感破防与暖心收尾，点亮角色情绪转变",
+      "cameraShot": "温暖双人近景（暖光微闪）",
+      "characters": ["lin_xi", "fridge_monster"],
+      "sceneState": "林夕紧绷的表情化开，嘴角露出温和释然的浅笑，周围点缀柔和星光装饰；小怪兽安静捧着粉色棉花仰头看她",
+      "singleAction": "林夕注视粉色棉花露出释然的浅笑",
+      "dialogue": [
+        { "speaker": "冰箱小怪兽", "type": "speech", "text": "你妈问你最近好不好，你说挺好。其实想她了。" }
+      ],
+      "continuityCheck": "延续第 5 镜粉色棉花位置与双人服饰，光线由冰箱冷白渐变为温馨柔暖，保持角色五官与发丝轮廓稳定。"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "manye-storyboard-kit",
+  "version": "1.0.0",
+  "description": "Open-source 8-field AI comic storyboard specification, continuity linter, prompt compiler, LLM prompt pack, and Agent Skill for novel-to-comic workflows.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Manye Studio (https://manye.cc)",
+  "homepage": "https://yaogengzhu.github.io/manye-storyboard-kit/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yaogengzhu/manye-storyboard-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yaogengzhu/manye-storyboard-kit/issues"
+  },
+  "bin": {
+    "storyboard-kit": "./bin/storyboard-kit.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "storyboard",
+    "ai-comics",
+    "novel-to-comic",
+    "manga",
+    "prompt-engineering",
+    "character-consistency",
+    "linter",
+    "comfyui",
+    "llm-prompts",
+    "agent-skill"
+  ],
+  "scripts": {
+    "lint:examples": "node bin/storyboard-kit.mjs lint examples/01-fridge-monster/storyboard.json && node bin/storyboard-kit.mjs lint examples/02-rainy-platform/storyboard.json && node bin/storyboard-kit.mjs lint examples/03-ancient-inn/storyboard.json && node bin/storyboard-kit.mjs lint examples/04-stickman-explainer/storyboard.json",
+    "compile:demo": "node bin/storyboard-kit.mjs compile examples/01-fridge-monster/storyboard.json --style healing"
+  }
+}

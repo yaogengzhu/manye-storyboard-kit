@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manye Storyboard Kit｜免费开源 AI 漫画 8 字段分镜体检与提示词编译器</title>
+  <meta name="description" content="开源免费的小说转漫画 8 字段分镜规范、实时连续性 Linter 体检工具与多引擎绘图提示词编译器（适配 Midjourney / Flux / ComfyUI / 漫页 Studio），打开浏览器即可在线编写、查错并导出 JSON / Markdown / CSV。" />
+  <link rel="canonical" href="https://yaogengzhu.github.io/manye-storyboard-kit/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Manye Storyboard Kit｜AI 漫画 8 字段分镜体检与提示词编译器" />
+  <meta property="og:description" content="在线编辑角色定妆卡与 8 字段分镜脚本，实时检测多动作堆叠、角色漂移、对白过长与连续性缺口，一键编译 Midjourney / Flux / ComfyUI 提示词。" />
+  <meta property="og:url" content="https://yaogengzhu.github.io/manye-storyboard-kit/" />
+  <meta property="og:image" content="https://yaogengzhu.github.io/manye-storyboard-kit/assets/banner.webp" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Manye Storyboard Kit",
+    "url": "https://yaogengzhu.github.io/manye-storyboard-kit/",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "description": "Open-source 8-field AI comic storyboard linter, character bible manager, and prompt compiler for novel-to-comic creators.",
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/yaogengzhu/manye-storyboard-kit",
+    "author": {
+      "@type": "Organization",
+      "name": "漫页 Studio (Manye Studio)",
+      "url": "https://manye.cc/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-soft: #faf9f5;
+      --ink: #141c19;
+      --ink-muted: #53605b;
+      --border: #e2dfd5;
+      --accent: #c9f352;
+      --accent-dark: #1d3228;
+      --pass: #16794c;
+      --pass-bg: #e7f6ee;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --info: #1d4ed8;
+      --info-bg: #dbeafe;
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 62px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .nav-links a { color: var(--ink-muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--ink);
+      color: #fff !important;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600 !important;
+      font-size: 13px;
+    }
+    .nav-cta:hover { opacity: 0.9; text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+    .pill.lime { background: var(--accent); border-color: #b4df3f; color: var(--ink); }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .hero-sub {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      font-size: 15px;
+      max-width: 600px;
+    }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:hover { background: #efede6; text-decoration: none; }
+    .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn.primary:hover { background: #26352e; }
+    .btn.lime { background: var(--accent); color: var(--ink); border-color: #b4df3f; }
+    .btn.lime:hover { background: #bce841; }
+    .btn.sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+
+    /* Visual Proof Showcase */
+    .visual-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(20, 28, 25, 0.05);
+    }
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .ref-stack { display: grid; gap: 10px; }
+    .img-frame {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .img-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .img-tag {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(20, 28, 25, 0.82);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .visual-caption {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Workbench Section */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 18px 0 14px;
+    }
+    .section-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.015em; }
+    .preset-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .preset-btn.warn-demo { border-color: #f59e0b; color: #92400e; background: #fffbeb; }
+    .preset-btn.warn-demo.active { background: #b45309; color: #fff; border-color: #b45309; }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .panel-title { font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 8px; }
+    .panel-body { padding: 16px; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 6px; }
+    .tab-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    /* Shot & Character Cards */
+    .char-grid { display: grid; gap: 10px; margin-bottom: 14px; }
+    .char-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface-soft);
+    }
+    .char-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .char-id {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: #ebe8de;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .shot-list { display: grid; gap: 12px; }
+    .shot-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      background: #fff;
+    }
+    .shot-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .shot-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .field textarea { resize: vertical; min-height: 52px; }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      outline: 2px solid #96b92d;
+      border-color: #96b92d;
+    }
+    .json-editor {
+      width: 100%;
+      min-height: 520px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #171d1a;
+      color: #e6efe9;
+      resize: vertical;
+    }
+
+    /* Lint Score & Issues */
+    .score-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 11px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .score-banner.pass { background: var(--pass-bg); border-color: #a7f3d0; }
+    .score-banner.fail { background: var(--err-bg); border-color: #fecaca; }
+    .score-banner.warn { background: var(--warn-bg); border-color: #fde68a; }
+    .score-num { font-size: 28px; font-weight: 900; line-height: 1; font-family: var(--mono); }
+    .score-meta { font-size: 12.5px; color: var(--ink-muted); }
+    .issue-list { display: grid; gap: 8px; max-height: 310px; overflow-y: auto; }
+    .issue-item {
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      border-left: 3px solid transparent;
+      background: var(--surface-soft);
+    }
+    .issue-item.error { border-left-color: var(--err); background: #fef2f2; }
+    .issue-item.warning { border-left-color: var(--warn); background: #fffbeb; }
+    .issue-item.info { border-left-color: var(--info); background: #eff6ff; }
+    .issue-head { font-weight: 700; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .issue-tip { color: var(--ink-muted); margin-top: 3px; }
+
+    /* Compiler Controls & Output */
+    .compile-controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .prompt-cards { display: grid; gap: 10px; max-height: 460px; overflow-y: auto; }
+    .prompt-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      background: #171d1a;
+      color: #edf4ef;
+    }
+    .prompt-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 12.5px;
+    }
+    .prompt-text {
+      font-family: var(--mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #dcfce7;
+      margin: 0 0 6px;
+    }
+    .neg-text {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #fca5a5;
+      margin: 0;
+      opacity: 0.9;
+    }
+    .copy-mini {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .copy-mini:hover { background: rgba(201, 243, 82, 0.25); }
+
+    /* Resources / Footer */
+    .resource-grid {
+      margin: 34px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .res-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .res-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .res-card p { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-muted); }
+    .res-links { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero, .workbench, .resource-grid { grid-template-columns: 1fr; }
+      .compile-controls { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .field-grid { grid-template-columns: 1fr; }
+      .visual-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">M</span>
+        <span>Manye Storyboard Kit</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#workbench">在线分镜体检</a>
+        <a href="https://github.com/yaogengzhu/manye-storyboard-kit" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://manye.cc/guides/storyboard-template" target="_blank" rel="noopener">分镜教程</a>
+        <a href="https://manye.cc/comic-styles" target="_blank" rel="noopener">66 款画风图鉴</a>
+        <a class="nav-cta" href="https://manye.cc/" target="_blank" rel="noopener">漫页 Studio 在线出图 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="badge-row">
+          <span class="pill lime">MIT 开源工具包</span>
+          <span class="pill">零依赖 CLI + Agent Skill</span>
+          <span class="pill">10 项分镜连续性体检规则</span>
+        </div>
+        <h1>把小说拆成「不换脸、不乱镜」的 AI 连续漫画分镜</h1>
+        <p class="hero-sub">
+          <strong>Manye Storyboard Kit</strong> 是一套开源的 8 字段漫画分镜规范、实时连续性 Linter 与多引擎提示词编译器。
+          无论你用 Midjourney、Flux、ComfyUI 还是 <a href="https://manye.cc/" target="_blank" rel="noopener"><strong>漫页 Studio</strong></a>，
+          都可以先在这里锁住角色固定特征、揪出多动作堆叠与气泡过长，再批量编译绘图提示词。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#workbench">立即在线试跑分镜体检</a>
+          <a class="btn" href="https://github.com/yaogengzhu/manye-storyboard-kit" target="_blank" rel="noopener">查看源码与 CLI 文档</a>
+          <a class="btn lime" href="https://manye.cc/features/novel-to-comic" target="_blank" rel="noopener">去漫页 Studio 直接出图</a>
+        </div>
+      </div>
+
+      <div class="visual-card">
+        <div class="visual-grid">
+          <div class="ref-stack">
+            <div class="img-frame">
+              <img src="./assets/fridge-girl-ref.webp" alt="女主角色定妆三视图示例" loading="lazy" />
+              <span class="img-tag">① 角色定妆锁定 · 女主</span>
+            </div>
+            <div class="img-frame">
+              <img src="./assets/fridge-monster-ref.webp" alt="冰箱小怪兽角色定妆三视图示例" loading="lazy" />
+              <span class="img-tag">② 角色定妆锁定 · 小怪兽</span>
+            </div>
+          </div>
+          <div class="img-frame">
+            <img src="./assets/fridge-comic-page.webp" alt="基于角色定妆与8字段分镜生成的三格连续漫画成品页" loading="lazy" />
+            <span class="img-tag">③ 连续三格漫画实测成品</span>
+          </div>
+        </div>
+        <div class="visual-caption">
+          <span>示范案例：深夜冰箱小怪兽（固定服饰配色 + 单镜一动作）</span>
+          <a href="https://manye.cc/guides/character-consistency" target="_blank" rel="noopener">查看一致性方法论 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="workbench">
+      <div class="section-head">
+        <div>
+          <h2>在线 8 字段分镜体检 &amp; 提示词编译器</h2>
+          <div style="font-size:13px;color:var(--ink-muted);">100% 浏览器本地运行，无需注册登录；编辑任意字段即可实时触发连续性体检与提示词编译。</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn sm" id="btnExportJson">导出 JSON</button>
+          <button class="btn sm" id="btnExportMd">导出 Markdown 表</button>
+          <button class="btn sm" id="btnExportCsv">导出 Excel/飞书 CSV</button>
+        </div>
+      </div>
+
+      <div class="preset-bar" id="presetBar">
+        <button class="preset-btn active" data-preset="fridge">01 深夜冰箱小怪兽（治愈）</button>
+        <button class="preset-btn" data-preset="rainy">02 雨中站台（道具交接）</button>
+        <button class="preset-btn" data-preset="gufeng">03 雨夜古风客栈（武侠）</button>
+        <button class="preset-btn" data-preset="stickman">04 火柴人职场（推文节奏）</button>
+        <button class="preset-btn warn-demo" data-preset="broken">⚠️ 载入缺陷样例（看 Linter 抓错）</button>
+      </div>
+
+      <div class="workbench">
+        <!-- Left: Editor -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">分镜与角色编辑区</div>
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="visual">可视化表单</button>
+              <button class="tab-btn" data-tab="bible">角色定妆卡</button>
+              <button class="tab-btn" data-tab="json">原始 JSON</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="tab-visual">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+                <strong id="boardTitleLabel" style="font-size:15px;"></strong>
+                <button class="btn sm lime" id="btnAddShot">+ 新增一镜</button>
+              </div>
+              <div class="shot-list" id="shotList"></div>
+            </div>
+
+            <div id="tab-bible" style="display:none;">
+              <div style="font-size:13px;color:var(--ink-muted);margin-bottom:10px;">
+                角色定妆卡（<code>character-bible.json</code>）用于锁定跨页不变的发型、服装配色与英文防漂移标签，编译时会自动注入对应镜头。
+              </div>
+              <div class="char-grid" id="charList"></div>
+            </div>
+
+            <div id="tab-json" style="display:none;">
+              <div style="font-size:12.5px;color:var(--ink-muted);margin-bottom:8px;">
+                可直接粘贴符合 <code>storyboard.schema.json</code> 的 JSON 进行实时体检与编译：
+              </div>
+              <textarea id="rawJsonEditor" class="json-editor" spellcheck="false"></textarea>
+              <div id="jsonErrorMsg" style="color:var(--err);font-size:12.5px;margin-top:6px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Linter + Prompt Compiler -->
+        <div style="display:grid;gap:18px;">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">实时连续性 Linter 体检报告</div>
+              <span id="lintBadge" class="pill">PASS</span>
+            </div>
+            <div class="panel-body">
+              <div id="scoreBanner" class="score-banner pass">
+                <div>
+                  <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">连续性健康分</div>
+                  <div class="score-meta" id="scoreMeta"></div>
+                </div>
+                <div class="score-num" id="scoreNum">100</div>
+              </div>
+              <div class="issue-list" id="issueList"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">多引擎提示词编译器</div>
+              <button class="btn sm primary" id="btnCopyAll">一键复制全部提示词</button>
+            </div>
+            <div class="panel-body">
+              <div class="compile-controls">
+                <div class="field">
+                  <label>画风预设</label>
+                  <select id="selStyle">
+                    <option value="healing">治愈手绘 (healing)</option>
+                    <option value="gufeng">国风武侠 (gufeng)</option>
+                    <option value="suspense">都市悬疑 (suspense)</option>
+                    <option value="romance">都市言情 (romance)</option>
+                    <option value="stickman">爆款火柴人 (stickman)</option>
+                    <option value="webtoon">全彩条漫 (webtoon)</option>
+                    <option value="manga-bw">黑白日漫 (manga-bw)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>提示词语言</label>
+                  <select id="selLang">
+                    <option value="zh">中文（国内模型/漫页）</option>
+                    <option value="en">English (MJ / Flux)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>目标引擎</label>
+                  <select id="selTarget">
+                    <option value="generic">通用格式</option>
+                    <option value="midjourney">Midjourney</option>
+                    <option value="flux">Flux / SDXL</option>
+                    <option value="comfyui">ComfyUI JSON</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>画幅比例</label>
+                  <select id="selAr">
+                    <option value="3:4">3:4 经典漫画页</option>
+                    <option value="9:16">9:16 竖屏条漫/推文</option>
+                    <option value="1:1">1:1 方形分格</option>
+                    <option value="16:9">16:9 横屏分镜</option>
+                  </select>
+                </div>
+              </div>
+              <div class="prompt-cards" id="promptCards"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="resource-grid">
+      <div class="res-card">
+        <h3>命令行 CLI &amp; AI Agent Skill</h3>
+        <p>零依赖 Node.js 工具，支持在本地终端、CI 流水线或 Claude Code / Cursor / Codex 中自动校验分镜与批量导出。</p>
+        <div class="res-links">
+          <a href="https://github.com/yaogengzhu/manye-storyboard-kit#quick-start" target="_blank" rel="noopener">→ 快速上手 CLI（lint / compile / export / init）</a>
+          <a href="https://github.com/yaogengzhu/manye-storyboard-kit/tree/main/prompts" target="_blank" rel="noopener">→ 5 套 LLM 拆镜与验稿系统提示词</a>
+          <a href="https://github.com/yaogengzhu/manye-storyboard-kit/blob/main/skills/storyboard-kit/SKILL.md" target="_blank" rel="noopener">→ 安装 AI Agent Skill（SKILL.md）</a>
+        </div>
+      </div>
+      <div class="res-card">
+        <h3>免费免登录漫画创作指南</h3>
+        <p>由漫页 Studio 整理的实操方法论，无需登录即可直接阅读学习，覆盖从拆镜、提示词改写到跨页角色稳定控制。</p>
+        <div class="res-links">
+          <a href="https://manye.cc/guides/storyboard-template" target="_blank" rel="noopener">→ 八字段分镜文本模板与六镜案例</a>
+          <a href="https://manye.cc/guides/comic-prompts" target="_blank" rel="noopener">→ 漫画提示词写法与多动作拆镜</a>
+          <a href="https://manye.cc/guides/character-consistency" target="_blank" rel="noopener">→ 人物一致性检查指南（固定特征 vs 状态）</a>
+        </div>
+      </div>
+      <div class="res-card">
+        <h3>需要直接把小说生成连续漫画图？</h3>
+        <p>如果不想手工折腾本地部署，可以直接在漫页 Studio 浏览器工作台完成角色定妆、66 款画风选型、逐页重绘与 ZIP / 长图导出。</p>
+        <div class="res-links">
+          <a href="https://manye.cc/" target="_blank" rel="noopener">→ 访问漫页 Studio 官网（manye.cc）</a>
+          <a href="https://manye.cc/comic-styles" target="_blank" rel="noopener">→ 浏览 66 款原创漫画画风样张</a>
+          <a href="https://manye.cc/features/novel-promotion" target="_blank" rel="noopener">→ 小说推文漫画制作专题</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Manye Storyboard Kit · MIT License · 由 <a href="https://manye.cc/" target="_blank" rel="noopener"><strong>漫页 Studio (manye.cc)</strong></a> 开源维护</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="./schemas/storyboard.schema.json" target="_blank" rel="noopener">Storyboard JSON Schema</a>
+        <a href="./schemas/character-bible.schema.json" target="_blank" rel="noopener">Character Bible Schema</a>
+        <a href="https://manye.cc/learn" target="_blank" rel="noopener">教程中心</a>
+        <a href="https://github.com/yaogengzhu/manye-storyboard-kit" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STYLE_PRESETS = {
+      healing: {
+        zh: '治愈系温暖手绘漫画，柔和自然光，干净圆润线条，低饱和暖色调，清晰分镜构图',
+        en: 'warm healing hand-drawn comic illustration, clean ink outlines, soft pastel lighting, cozy atmosphere, consistent character design',
+        negative: 'extra limbs, distorted hands, inconsistent outfit, wrong hair length, cluttered text, blurry speech bubble, watermark'
+      },
+      gufeng: {
+        zh: '国风古装漫画，精致线稿，水墨与赛璐璐结合，大气光影层次，传统服饰纹样严谨',
+        en: 'Chinese gufeng manhua style, crisp ink lineart with delicate watercolor shading, traditional hanfu folds, atmospheric lantern lighting',
+        negative: 'modern clothing, modern objects, deformed fingers, inconsistent robe color, low-res face, messy typography'
+      },
+      suspense: {
+        zh: '都市悬疑漫画风格，高对比冷暖光影，硬朗阴影线条，强镜头压迫感，电影级构图',
+        en: 'urban suspense graphic novel style, dramatic chiaroscuro lighting, sharp shadows, cinematic thriller framing, moody palette',
+        negative: 'bright cartoon colors, cheerful smiling face, deformed anatomy, inconsistent props, unreadable text'
+      },
+      romance: {
+        zh: '都市言情精致条漫，柔和逆光与眼神高光，细腻五官与发丝质感，清透电影色彩',
+        en: 'modern romance webtoon style, luminous rim lighting, expressive eyes, clean soft cel shading, refined modern fashion',
+        negative: 'harsh distorted shadows, inconsistent face proportions, outfit drift, extra fingers, garbled lettering'
+      },
+      stickman: {
+        zh: '高辨识度极简火柴人漫画，粗细统一黑色手绘线条，纯白或淡彩背景，夸张幽默表情与清晰道具符号',
+        en: 'expressive minimalist stickman comic style, bold clean black ink lines, clean light background, exaggerated comedic expressions, clear visual props',
+        negative: 'photorealistic skin, overly complex background, messy sketchy noise, unreadable speech text'
+      },
+      webtoon: {
+        zh: '现代全彩条漫风格，清晰干净线稿，明快赛璐璐上色，留出顶部对白气泡空间',
+        en: 'modern full-color webtoon style, clean lineart, vibrant cel shading, clear composition with upper breathing room for dialogue bubbles',
+        negative: 'extra limbs, mismatched clothes, face drift, overlapping messy text, watermark'
+      },
+      'manga-bw': {
+        zh: '经典黑白漫画，钢笔蘸水线稿，细腻网点纸阴影，纯黑白高对比，速度线与情绪留白',
+        en: 'classic black and white Japanese manga panel, crisp G-pen ink lineart, screentone shading, dramatic contrast, no color',
+        negative: 'color, painterly blur, messy gray mud, deformed hands, inconsistent character hair'
+      }
+    };
+
+    const PRESETS = {
+      fridge: {
+        bible: {
+          version: '1.0',
+          project: '深夜冰箱里的小怪兽',
+          artStyle: 'healing',
+          characters: [
+            {
+              id: 'lin_xi',
+              name: '林夕',
+              aliases: ['我', '女主'],
+              fixedTraits: {
+                ageGender: '25岁上班族女性',
+                hair: '深棕色齐肩微卷发，空气刘海',
+                appearance: '微带疲惫感的清秀圆眼，自然红晕',
+                outfit: '亮橙色宽松针织开衫、草绿色长袖卫衣内搭、深蓝直筒牛仔裤',
+                signatureProps: ['橙色厨房锅铲']
+              },
+              promptTag: '25yo East Asian woman, shoulder-length wavy dark brown hair with bangs, bright orange oversized knit cardigan over sage green pullover, dark blue jeans',
+              negativeTraits: ['blonde hair', 'jacket color drift']
+            },
+            {
+              id: 'fridge_monster',
+              name: '冰箱小怪兽',
+              aliases: ['它', '小怪兽'],
+              fixedTraits: {
+                ageGender: '拳头大小的迷你幻想生物',
+                hair: '圆润小光头，头顶两只短短的米白色软角',
+                appearance: '圆鼓鼓包子脸，黑豆眼，脸颊微红',
+                outfit: '亮橙色短袖T恤、黑色短裤、透明拉链小书包',
+                signatureProps: ['透明小书包', '淡蓝发光细线', '粉色棉花情绪团']
+              },
+              promptTag: 'tiny chubby fist-sized creature with two small pale soft horns, round blushing face, bright orange t-shirt, black shorts, tiny clear backpack',
+              negativeTraits: ['missing horns', 'human-sized body']
+            }
+          ]
+        },
+        board: {
+          version: '1.0',
+          title: '深夜冰箱里的小怪兽（第 1 场）',
+          genre: 'healing',
+          stylePreset: 'healing',
+          aspectRatio: '3:4',
+          shots: [
+            {
+              shotId: 1,
+              sourceText: '我顺手抄起灶台上的橙色锅铲指着它，让它解释。',
+              narrativeGoal: '展示女主从错愕转为质问的幽默反差',
+              cameraShot: '双人中景（厨房正面平拍）',
+              characters: ['lin_xi', 'fridge_monster'],
+              sceneState: '浅蓝冰箱敞开散出冷光，林夕在左侧高举橙色锅铲一脸严肃；小怪兽盘腿坐在冷藏格里叼着淡蓝细线',
+              singleAction: '林夕举起橙色锅铲指着冰箱里的小怪兽质问',
+              dialogue: [{ speaker: '旁白', type: 'narration', text: '我拿锅铲指着它，让它解释。' }],
+              continuityCheck: '首镜建置：左人右冰箱站位，林夕橙色开衫配草绿内搭，小怪兽橙T恤背透明小书包坐于中层冷藏格。'
+            },
+            {
+              shotId: 2,
+              sourceText: '它从冷藏格里拽出一根半透明的细线，嚼了两口：“你白天想跟同事说，别把所有活都推给你。”',
+              narrativeGoal: '揭示小怪兽以“没说出口的话”为食的核心设定',
+              cameraShot: '过肩近景（左侧入画女主指尖，焦点落在小怪兽）',
+              characters: ['lin_xi', 'fridge_monster'],
+              sceneState: '前景左侧保留林夕绿袖口与伸出的手指；小怪兽拉着发光淡蓝细线放进嘴边，表情委屈',
+              singleAction: '小怪兽双手扯着淡蓝色发光细线边嚼边开口回应',
+              dialogue: [{ speaker: '冰箱小怪兽', type: 'speech', text: '你白天想跟同事说，别把所有活都推给你。' }],
+              continuityCheck: '延续第 1 镜冰箱冷光背景与淡蓝细线道具，林夕绿袖口与橙开衫边缘保留在左侧，小怪兽软角清晰一致。'
+            },
+            {
+              shotId: 3,
+              sourceText: '“没说，攒成这个了。”它又掏出一团粉色棉花：“你妈问你最近好不好，你说挺好。其实想她了。”',
+              narrativeGoal: '以柔软治愈的粉色棉花完成情绪破防收尾',
+              cameraShot: '温暖双人近景（暖光微闪）',
+              characters: ['lin_xi', 'fridge_monster'],
+              sceneState: '小怪兽左手高举蓬松粉色棉花，林夕神情由严肃化为温和浅笑，氛围由冷转暖',
+              singleAction: '小怪兽高举粉色棉花递给露出生动浅笑的林夕',
+              dialogue: [
+                { speaker: '冰箱小怪兽', type: 'speech', text: '没说，攒成这个了。' },
+                { speaker: '冰箱小怪兽', type: 'speech', text: '你妈问你最近好不好，你说挺好。其实想她了。' }
+              ],
+              continuityCheck: '延续林夕橙开衫绿内搭与小怪兽橙T恤黑短裤，淡蓝细线收起换为粉色棉花，暖光照亮人物神情。'
+            }
+          ]
+        }
+      },
+      rainy: {
+        bible: {
+          version: '1.0',
+          project: '雨中站台',
+          artStyle: 'healing',
+          characters: [
+            {
+              id: 'lin_yao',
+              name: '林遥',
+              aliases: ['她'],
+              fixedTraits: { ageGender: '20岁女大学生', hair: '利落短黑发', appearance: '清澈杏眼', outfit: '白衬衫、深蓝百褶裙、亮黄色双肩背包', signatureProps: ['黄色双肩背包'] },
+              promptTag: '20yo East Asian female student, short black bob hair, white cotton shirt, dark blue skirt, bright yellow backpack',
+              negativeTraits: ['long hair', 'missing yellow backpack']
+            },
+            {
+              id: 'umbrella_youth',
+              name: '撑伞年轻人',
+              aliases: ['年轻人'],
+              fixedTraits: { ageGender: '24岁男性', hair: '棕色短发', appearance: '温和微笑', outfit: '深灰长风衣、米色内搭', signatureProps: ['深蓝色雨伞', '棕色笔记本'] },
+              promptTag: '24yo East Asian young man, short brown hair, dark gray trench coat, holding a dark blue umbrella',
+              negativeTraits: ['red umbrella', 'missing coat']
+            }
+          ]
+        },
+        board: {
+          version: '1.0',
+          title: '雨中站台（道具交接连续性示范）',
+          genre: 'slice-of-life',
+          stylePreset: 'healing',
+          aspectRatio: '3:4',
+          shots: [
+            {
+              shotId: 1,
+              sourceText: '林遥跑回雨中的站台，发现长椅上的笔记本不见了。',
+              narrativeGoal: '建立雨天站台与空长椅的空间关系',
+              cameraShot: '远景（站台棚檐下微仰拍）',
+              characters: ['lin_yao'],
+              sceneState: '细雨斜落，右侧木质长椅完全空着，林遥从左侧跑到长椅前刹住',
+              singleAction: '林遥背着黄色背包跑到雨中空长椅前停步',
+              dialogue: [],
+              continuityCheck: '首镜建置：空木长椅在画面右侧，林遥短黑发白衬衫黄背包从左侧入画。'
+            },
+            {
+              shotId: 2,
+              sourceText: '一个撑伞的年轻人把本子递过来，问她：“是在找这个吗？”',
+              narrativeGoal: '引入新角色与核心道具棕色笔记本',
+              cameraShot: '双人中景（平视对切）',
+              characters: ['lin_yao', 'umbrella_youth'],
+              sceneState: '年轻人站右侧撑深蓝伞递出棕色笔记本，林遥在左惊喜抬头',
+              singleAction: '撑伞年轻人把棕色笔记本递向面前的林遥',
+              dialogue: [{ speaker: '撑伞年轻人', type: 'speech', text: '是在找这个吗？' }],
+              continuityCheck: '延续林遥在左的站位，棕色笔记本此时仍由右侧深灰风衣年轻人手持。'
+            },
+            {
+              shotId: 3,
+              sourceText: '林遥接过本子，松了口气：“谢谢，刚才太着急了。”',
+              narrativeGoal: '完成道具交接闭环并释放情绪',
+              cameraShot: '手部与胸口中近景',
+              characters: ['lin_yao'],
+              sceneState: '林遥把棕色笔记本紧紧抱在胸前露出安心笑容',
+              singleAction: '林遥怀抱同一本棕色笔记本抬头微笑道谢',
+              dialogue: [{ speaker: '林遥', type: 'speech', text: '谢谢，刚才太着急了。' }],
+              continuityCheck: '棕色笔记本已转移至林遥怀中，白衬衫、短黑发与黄色背包肩带延续第 2 镜不变。'
+            }
+          ]
+        }
+      },
+      gufeng: {
+        bible: {
+          version: '1.0',
+          project: '雨夜古风客栈',
+          artStyle: 'gufeng',
+          characters: [
+            {
+              id: 'shen_guzhou',
+              name: '沈孤舟',
+              aliases: ['剑客'],
+              fixedTraits: { ageGender: '28岁剑客', hair: '墨黑长发，戴宽檐竹编黑纱斗笠', appearance: '目光冷冽', outfit: '玄黑色窄袖锦衣劲装、银纹护腕、深青披风', signatureProps: ['缠旧白布的长剑'] },
+              promptTag: '28yo Chinese wuxia swordsman, black narrow-sleeve martial robes, silver bracers, wide bamboo hat with sheer black veil, sword wrapped in worn white cloth',
+              negativeTraits: ['modern clothing', 'missing bamboo hat']
+            },
+            {
+              id: 'su_wan',
+              name: '苏晚',
+              aliases: ['掌柜娘'],
+              fixedTraits: { ageGender: '26岁女掌柜', hair: '乌黑发髻插素银梅花步摇', appearance: '柳叶眉含笑', outfit: '绯红色交领宽袖襦裙、墨绿织锦腰带', signatureProps: ['檀木算盘'] },
+              promptTag: '26yo Chinese ancient innkeeper woman, crimson cross-collar hanfu robe with dark green sash, silver plum hairpin',
+              negativeTraits: ['modern makeup', 'blue dress']
+            }
+          ]
+        },
+        board: {
+          version: '1.0',
+          title: '雨夜古风客栈（武侠张力示范）',
+          genre: 'gufeng',
+          stylePreset: 'gufeng',
+          aspectRatio: '3:4',
+          shots: [
+            {
+              shotId: 1,
+              sourceText: '黑衣剑客沈孤舟推门而入，斗笠边缘滴着水。',
+              narrativeGoal: '建立风雨孤馆肃杀氛围',
+              cameraShot: '大远景（室内逆光望向大门）',
+              characters: ['shen_guzhou'],
+              sceneState: '门外暴雨电光冷蓝，室内灯笼暖黄，剑客立于门槛',
+              singleAction: '沈孤舟推开驿馆木门踏入昏黄灯火之中',
+              dialogue: [{ speaker: '拟声', type: 'sfx', text: '哗啦——' }],
+              continuityCheck: '首镜建置：室内暖黄灯笼与门外冷蓝雨夜对比，沈孤舟戴竹编斗笠着玄黑劲装。'
+            },
+            {
+              shotId: 2,
+              sourceText: '柜台后的红衣掌柜娘苏晚抬眼一笑：“客官这把剑，今夜怕是不太安分。”',
+              narrativeGoal: '借掌柜台词点破暗涌危机',
+              cameraShot: '中近景（柜台侧拍）',
+              characters: ['su_wan'],
+              sceneState: '苏晚右手轻搭檀木算盘，烛光映红衣含笑望向大堂',
+              singleAction: '苏晚从算盘后抬眼微笑开口试探',
+              dialogue: [{ speaker: '苏晚', type: 'speech', text: '客官这把剑，今夜怕是不太安分。' }],
+              continuityCheck: '同一客栈暖黄烛光，苏晚绯红襦裙、墨绿腰带与银梅花步摇保持稳定。'
+            },
+            {
+              shotId: 3,
+              sourceText: '门外雷声炸响，一支黑羽冷箭破窗钉入他面前的桌面。',
+              narrativeGoal: '突发危机打断对话，制造章末强钩子',
+              cameraShot: '动态斜角特写（碎窗木屑与桌面同框）',
+              characters: ['shen_guzhou'],
+              sceneState: '闪电冷白劈亮桌面，黑羽长箭斜插在白布裹剑旁寸许',
+              singleAction: '黑羽冷箭破窗斜钉入沈孤舟面前的木桌',
+              dialogue: [{ speaker: '拟声', type: 'sfx', text: '轰隆！咄——' }],
+              continuityCheck: '延续玄黑衣袖银纹护腕与桌面缠白布长剑位置，冷白闪光覆盖暖黄灯笼光。'
+            }
+          ]
+        }
+      },
+      stickman: {
+        bible: {
+          version: '1.0',
+          project: '火柴人职场：就改一个按钮',
+          artStyle: 'stickman',
+          characters: [
+            {
+              id: 'a_zhe',
+              name: '阿哲',
+              aliases: ['他'],
+              fixedTraits: { ageGender: '极简火柴人', hair: '头顶三根翘起呆毛', appearance: '圆头戴粗黑框眼镜', outfit: '黑线火柴人身体系亮红色短领带', signatureProps: ['红领带', '冰美式'] },
+              promptTag: 'expressive minimalist stickman with three hair tufts, thick black glasses, and bright red tie',
+              negativeTraits: ['realistic human face', 'missing red tie']
+            }
+          ]
+        },
+        board: {
+          version: '1.0',
+          title: '火柴人推文：就改一个按钮',
+          genre: 'stickman-explainer',
+          stylePreset: 'stickman',
+          aspectRatio: '9:16',
+          shots: [
+            {
+              shotId: 1,
+              sourceText: '周一早上九点，阿哲满怀希望打开电脑，心想今天一定准点下班。',
+              narrativeGoal: '元气立 Flag 开场',
+              cameraShot: '中景（工位正面平拍）',
+              characters: ['a_zhe'],
+              sceneState: '墙上极简时钟指向 9:00，阿哲眼里冒星星打开笔记本',
+              singleAction: '阿哲满眼星光地打开工位上的笔记本电脑',
+              dialogue: [{ speaker: '阿哲', type: 'thought', text: '今天一定准点下班！' }],
+              continuityCheck: '首镜建置：极简白底工位，阿哲戴黑框眼镜系红领带，时钟指向 9:00。'
+            },
+            {
+              shotId: 2,
+              sourceText: '晚上十点，办公室只剩一盏台灯。阿哲端着第三杯冰美式。',
+              narrativeGoal: '强烈昼夜反差制造喜剧荒诞感',
+              cameraShot: '远景（暗底孤灯聚光）',
+              characters: ['a_zhe'],
+              sceneState: '深灰深夜背景，墙上时钟指向 22:00，桌摆两只空杯，阿哲举着第三杯冰美式双目无神',
+              singleAction: '阿哲在孤单台灯下麻木举起第三杯冰美式',
+              dialogue: [{ speaker: '旁白', type: 'narration', text: '晚上十点 · 第三杯冰美式' }],
+              continuityCheck: '同一工位与时钟位置（9:00→22:00），阿哲红领带微歪、眼镜下添极简黑眼圈。'
+            }
+          ]
+        }
+      },
+      broken: {
+        bible: {
+          version: '1.0',
+          project: '典型错误分镜反面教材',
+          artStyle: 'webtoon',
+          characters: [
+            {
+              id: 'hero',
+              name: '陈默',
+              aliases: [],
+              fixedTraits: { ageGender: '22岁男生', hair: '黑色短发', appearance: '', outfit: '' },
+              promptTag: '',
+              negativeTraits: []
+            }
+          ]
+        },
+        board: {
+          version: '1.0',
+          title: '⚠️ 缺陷示范（包含 6 类 AI 漫画高频翻车点）',
+          genre: 'suspense',
+          stylePreset: 'suspense',
+          aspectRatio: '3:4',
+          shots: [
+            {
+              shotId: 1,
+              sourceText: '陈默冲进大楼，按下电梯，然后跑上楼梯，接着推开天台铁门看见了神秘人。',
+              narrativeGoal: '一镜塞完所有动作（反面教材）',
+              cameraShot: '中景',
+              characters: ['hero', 'mystery_man'],
+              sceneState: '天台',
+              singleAction: '陈默先冲进大楼按下电梯，然后一口气跑上天台，接着一把推开铁门质问对方',
+              dialogue: [
+                { speaker: '神秘人', type: 'speech', text: '你终于来了，其实早在三年前那场大雨的夜晚我就已经把所有线索都藏在了旧图书馆地下室的第三个铁柜里，只是你一直没有发现而已！' }
+              ],
+              continuityCheck: '无'
+            },
+            {
+              shotId: 2,
+              sourceText: '神秘人转过身。',
+              narrativeGoal: '制造悬念',
+              cameraShot: '中景',
+              characters: ['hero'],
+              sceneState: '转身',
+              singleAction: '神秘人缓缓转身面向镜头',
+              dialogue: [{ speaker: '神秘人', type: 'speech', text: '看看你手里拿着什么？' }],
+              continuityCheck: '一致'
+            },
+            {
+              shotId: 3,
+              sourceText: '陈默低头看手。',
+              narrativeGoal: '发现线索',
+              cameraShot: '中景',
+              characters: ['hero'],
+              sceneState: '低头',
+              singleAction: '陈默低头看着掌心的旧钥匙',
+              dialogue: [],
+              continuityCheck: '正常'
+            }
+          ]
+        }
+      }
+    };
+
+    let state = structuredClone(PRESETS.fridge);
+
+    const SEQUENTIAL_PATTERNS = [
+      /然后|接着|随后|紧接着|之后又|再把|转而又|完后又/,
+      /先.{1,16}(?:再|又|然后)/,
+      /\band then\b|\bafter that\b|\bfollowed by\b|\bnext,\s/i
+    ];
+    const VAGUE_CC = new Set(['无', '正常', '一致', '同上', 'ok', 'none', 'n/a', 'same', '-']);
+    const NARRATION_SPEAKERS = new Set(['旁白', '拟声', '音效', '画外音', '字幕', 'narration', 'narrator', 'sfx', 'off-screen', 'caption']);
+
+    function visualLen(text) {
+      let s = 0;
+      for (const ch of String(text || '')) {
+        s += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1 : 0.35;
+      }
+      return Math.ceil(s);
+    }
+
+    function runLint(board, bible) {
+      const issues = [];
+      const add = (severity, rule, shotId, message, suggestion) => issues.push({ severity, rule, shotId, message, suggestion });
+      const charMap = new Map();
+      (bible?.characters || []).forEach(c => {
+        if (!c?.id) return;
+        charMap.set(c.id, c);
+        if (!c.fixedTraits?.appearance || !c.fixedTraits?.outfit) {
+          add('warning', 'character-fixed-traits', null, `角色 "${c.id}" 缺少固定外貌(appearance)或固定服装(outfit)锚点。`, '补全固定视觉特征，防止跨页换脸或换衣服。');
+        }
+      });
+
+      let sameCam = 1, prevCam = null;
+      (board.shots || []).forEach((shot, idx) => {
+        const sid = shot.shotId ?? idx + 1;
+        ['sourceText', 'narrativeGoal', 'cameraShot', 'singleAction', 'continuityCheck'].forEach(f => {
+          if (!shot[f] || !String(shot[f]).trim()) {
+            add('error', 'schema-required-fields', sid, `缺少必填 8 字段之一："${f}"`, `补全 ${f} 字段确保分镜完整可执行。`);
+          }
+        });
+        if (shot.shotId !== idx + 1) {
+          add('error', 'shot-sequence', sid, `镜头编号不连续（期望 ${idx + 1}，实际 ${shot.shotId}）`, '保持 shotId 从 1 开始严格递增。');
+        }
+        (shot.characters || []).forEach(cid => {
+          if (charMap.size > 0 && !charMap.has(cid)) {
+            add('error', 'character-bible-registered', sid, `角色 ID "${cid}" 未在角色定妆卡中登记。`, `先在角色定妆卡补全 "${cid}" 的固定特征再出图。`);
+          }
+        });
+
+        const act = String(shot.singleAction || '').trim();
+        const clauses = act.split(/[，,；;。]/).filter(x => x.trim().length > 2).length;
+        if (SEQUENTIAL_PATTERNS.some(r => r.test(act)) || clauses >= 3) {
+          add('warning', 'single-action-overloaded', sid, `疑似多动作堆叠："${act}"`, '将先后发生的动作拆为多个独立镜头，坚持一镜一动作。');
+        }
+
+        const present = new Set();
+        (shot.characters || []).forEach(cid => {
+          present.add(cid.toLowerCase());
+          const c = charMap.get(cid);
+          if (c) {
+            if (c.name) present.add(c.name.toLowerCase());
+            (c.aliases || []).forEach(a => present.add(String(a).toLowerCase()));
+          }
+        });
+        let panelUnits = 0;
+        if ((shot.dialogue || []).length > 3) {
+          add('warning', 'dialogue-bubble-count', sid, `单镜包含 ${shot.dialogue.length} 个气泡（建议 ≤ 3 个）。`, '拆分长对话到相邻反应镜头，保持阅读顺序清爽。');
+        }
+        (shot.dialogue || []).forEach(d => {
+          const u = visualLen(d.text);
+          panelUnits += u;
+          if (u > 38) {
+            add('warning', 'dialogue-bubble-length', sid, `「${d.speaker}」单气泡约 ${u} 字，手机缩略图易糊字或裁切。`, '精简至 36 字以内或拆分为两个对白气泡。');
+          }
+          const sp = String(d.speaker || '').trim().toLowerCase();
+          if (charMap.size > 0 && (d.type === 'speech' || d.type === 'thought') && !NARRATION_SPEAKERS.has(sp) && !present.has(sp)) {
+            add('warning', 'dialogue-speaker-present', sid, `说话人「${d.speaker}」未出现在本镜 characters 列表中。`, '把说话人加入本镜出场角色，或标记为旁白/画外音。');
+          }
+        });
+        if (panelUnits > 64) {
+          add('warning', 'dialogue-panel-overload', sid, `单镜总文字约 ${panelUnits} 字，容易压垮画面构图。`, '把部分台词或旁白移到相邻镜头。');
+        }
+
+        const cc = String(shot.continuityCheck || '').trim();
+        if (idx > 0 && (cc.length < 6 || VAGUE_CC.has(cc.toLowerCase()))) {
+          add('warning', 'continuity-anchor-detail', sid, `连续性检查过于笼统："${cc || '空'}"`, '写明承接上一镜的具体场景、左右站位、服装与道具归属。');
+        }
+
+        const cam = String(shot.cameraShot || '').trim().toLowerCase();
+        if (cam && cam === prevCam) {
+          sameCam += 1;
+          if (sameCam === 3) {
+            add('info', 'camera-monotony', sid, `连续 3 镜使用相同景别（"${shot.cameraShot}"）。`, '建议交替使用远景 / 中景 / 近景或特写增强画面节奏。');
+          }
+        } else {
+          sameCam = 1;
+          prevCam = cam;
+        }
+      });
+
+      const errors = issues.filter(i => i.severity === 'error').length;
+      const warnings = issues.filter(i => i.severity === 'warning').length;
+      const infos = issues.filter(i => i.severity === 'info').length;
+      const score = Math.max(0, 100 - errors * 20 - warnings * 6 - infos * 2);
+      return { passed: errors === 0, score, errors, warnings, infos, issues };
+    }
+
+    function compilePrompts(board, bible) {
+      const styleKey = document.getElementById('selStyle').value;
+      const lang = document.getElementById('selLang').value;
+      const target = document.getElementById('selTarget').value;
+      const ar = document.getElementById('selAr').value;
+      const preset = STYLE_PRESETS[styleKey] || STYLE_PRESETS.webtoon;
+      const charMap = new Map((bible?.characters || []).map(c => [c.id, c]));
+
+      return (board.shots || []).map(shot => {
+        const chars = (shot.characters || []).map(id => charMap.get(id)).filter(Boolean);
+        const charDesc = chars.map(c => {
+          if (c.promptTag && lang === 'en') return `${c.name} (${c.promptTag})`;
+          const t = c.fixedTraits || {};
+          const desc = [t.ageGender, t.hair, t.appearance, t.outfit].filter(Boolean).join(lang === 'en' ? ', ' : '，');
+          return lang === 'en' && c.promptTag ? `${c.name} (${c.promptTag})` : `${c.name}（${desc}）`;
+        });
+        const neg = Array.from(new Set([...preset.negative.split(', '), ...chars.flatMap(c => c.negativeTraits || [])])).join(', ');
+        let pos = lang === 'en'
+          ? [
+              `Comic panel, ${shot.cameraShot}`,
+              charDesc.length ? `Characters (locked traits): ${charDesc.join('; ')}` : 'Environment focus, no characters',
+              `Action: ${shot.singleAction}`,
+              shot.sceneState ? `Scene state: ${shot.sceneState}` : null,
+              `Continuity anchor: ${shot.continuityCheck}`,
+              `Style: ${preset.en}`
+            ].filter(Boolean).map(s => s.replace(/[.。]+$/, '')).join('. ')
+          : [
+              `漫画单镜，景别与视角：${shot.cameraShot}`,
+              charDesc.length ? `出场角色（锁定外观）：${charDesc.join('；')}` : '纯场景镜头',
+              `核心单一动作：${shot.singleAction}`,
+              shot.sceneState ? `表情/光影状态：${shot.sceneState}` : null,
+              `连续性约束：${shot.continuityCheck}`,
+              `画风要求：${preset.zh}`
+            ].filter(Boolean).map(s => s.replace(/[.。]+$/, '')).join('。') + '。';
+        if (target === 'midjourney') pos += ` --ar ${ar} --style raw`;
+        return { shotId: shot.shotId, cameraShot: shot.cameraShot, positive: pos, negative: neg, target, ar };
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function renderAll(skipJsonSync = false) {
+      document.getElementById('boardTitleLabel').textContent = state.board.title;
+      renderShots();
+      renderBible();
+      if (!skipJsonSync) {
+        document.getElementById('rawJsonEditor').value = JSON.stringify(state.board, null, 2);
+        document.getElementById('jsonErrorMsg').textContent = '';
+      }
+      renderLintAndPrompts();
+    }
+
+    function renderShots() {
+      const container = document.getElementById('shotList');
+      container.innerHTML = '';
+      state.board.shots.forEach((shot, idx) => {
+        const card = document.createElement('div');
+        card.className = 'shot-card';
+        const dlgText = (shot.dialogue || []).map(d => `${d.speaker}: ${d.text}`).join('\n');
+        card.innerHTML = `
+          <div class="shot-card-head">
+            <span class="shot-num">SHOT #${shot.shotId}</span>
+            <button class="btn sm" data-del="${idx}" style="color:#b91c1c;">删除</button>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label>景别与视角 (cameraShot)</label>
+              <input data-idx="${idx}" data-key="cameraShot" value="${escapeHtml(shot.cameraShot)}" />
+            </div>
+            <div class="field">
+              <label>出场角色 ID（逗号分隔）</label>
+              <input data-idx="${idx}" data-key="characters" value="${escapeHtml((shot.characters || []).join(', '))}" />
+            </div>
+            <div class="field full">
+              <label>单镜核心动作 (singleAction · 建议一镜一动作)</label>
+              <input data-idx="${idx}" data-key="singleAction" value="${escapeHtml(shot.singleAction)}" />
+            </div>
+            <div class="field full">
+              <label>对白 / 旁白（每行格式：说话人: 内容）</label>
+              <textarea data-idx="${idx}" data-key="dialogue">${escapeHtml(dlgText)}</textarea>
+            </div>
+            <div class="field full">
+              <label>连续性检查 (continuityCheck)</label>
+              <input data-idx="${idx}" data-key="continuityCheck" value="${escapeHtml(shot.continuityCheck)}" />
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('input, textarea').forEach(el => {
+        el.addEventListener('input', () => {
+          const i = Number(el.dataset.idx);
+          const k = el.dataset.key;
+          if (k === 'characters') {
+            state.board.shots[i].characters = el.value.split(/[,，]/).map(s => s.trim()).filter(Boolean);
+          } else if (k === 'dialogue') {
+            state.board.shots[i].dialogue = el.value.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+              const m = line.match(/^([^:：]+)[:：]\s*(.+)$/);
+              const speaker = m ? m[1].trim() : '旁白';
+              const text = m ? m[2].trim() : line;
+              const type = ['旁白', 'narration'].includes(speaker.toLowerCase()) ? 'narration' : ['拟声', 'sfx'].includes(speaker.toLowerCase()) ? 'sfx' : 'speech';
+              return { speaker, type, text };
+            });
+          } else {
+            state.board.shots[i][k] = el.value;
+          }
+          document.getElementById('rawJsonEditor').value = JSON.stringify(state.board, null, 2);
+          renderLintAndPrompts();
+        });
+      });
+
+      container.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.board.shots.length <= 1) return showToast('至少保留 1 个镜头');
+          state.board.shots.splice(Number(btn.dataset.del), 1);
+          state.board.shots.forEach((s, i) => { s.shotId = i + 1; });
+          renderAll();
+        });
+      });
+    }
+
+    function renderBible() {
+      const box = document.getElementById('charList');
+      box.innerHTML = '';
+      (state.bible.characters || []).forEach((c, idx) => {
+        const div = document.createElement('div');
+        div.className = 'char-card';
+        div.innerHTML = `
+          <div class="char-card-top">
+            <strong>${escapeHtml(c.name)}</strong>
+            <span class="char-id">${escapeHtml(c.id)}</span>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label>固定发型与外貌</label>
+              <input data-cidx="${idx}" data-ckey="appearance" value="${escapeHtml([c.fixedTraits?.hair, c.fixedTraits?.appearance].filter(Boolean).join('；'))}" />
+            </div>
+            <div class="field">
+              <label>固定服装配色</label>
+              <input data-cidx="${idx}" data-ckey="outfit" value="${escapeHtml(c.fixedTraits?.outfit || '')}" />
+            </div>
+            <div class="field full">
+              <label>英文防漂移 Prompt Tag</label>
+              <input data-cidx="${idx}" data-ckey="promptTag" value="${escapeHtml(c.promptTag || '')}" />
+            </div>
+          </div>
+        `;
+        box.appendChild(div);
+      });
+      box.querySelectorAll('input').forEach(el => {
+        el.addEventListener('input', () => {
+          const c = state.bible.characters[Number(el.dataset.cidx)];
+          const k = el.dataset.ckey;
+          if (k === 'promptTag') c.promptTag = el.value;
+          else if (k === 'outfit') { c.fixedTraits = c.fixedTraits || {}; c.fixedTraits.outfit = el.value; }
+          else if (k === 'appearance') { c.fixedTraits = c.fixedTraits || {}; c.fixedTraits.appearance = el.value; c.fixedTraits.hair = ''; }
+          renderLintAndPrompts();
+        });
+      });
+    }
+
+    function renderLintAndPrompts() {
+      const report = runLint(state.board, state.bible);
+      const banner = document.getElementById('scoreBanner');
+      const badge = document.getElementById('lintBadge');
+      banner.className = 'score-banner ' + (!report.passed ? 'fail' : report.warnings > 0 ? 'warn' : 'pass');
+      badge.textContent = !report.passed ? `FAIL (${report.errors} Errors)` : report.warnings > 0 ? `PASS · ${report.warnings} Warnings` : 'PASS · 100% READY';
+      document.getElementById('scoreNum').textContent = report.score;
+      document.getElementById('scoreMeta').textContent = `共 ${state.board.shots.length} 镜 · Error ${report.errors} · Warning ${report.warnings} · Info ${report.infos}`;
+
+      const list = document.getElementById('issueList');
+      if (report.issues.length === 0) {
+        list.innerHTML = `<div class="issue-item" style="border-left-color:var(--pass);background:var(--pass-bg);"><strong>✓ 全部 10 项分镜规范与连续性检查通过</strong><div class="issue-tip">可直接复制下方编译后的绘图提示词，或导出至工作台生图。</div></div>`;
+      } else {
+        list.innerHTML = report.issues.map(i => `
+          <div class="issue-item ${i.severity}">
+            <div class="issue-head">
+              <span>${i.severity.toUpperCase()}</span>
+              <span>[${escapeHtml(i.rule)}]</span>
+              <span>${i.shotId ? 'Shot #' + i.shotId : 'Global'}</span>
+            </div>
+            <div>${escapeHtml(i.message)}</div>
+            <div class="issue-tip">建议：${escapeHtml(i.suggestion)}</div>
+          </div>
+        `).join('');
+      }
+
+      const compiled = compilePrompts(state.board, state.bible);
+      const target = document.getElementById('selTarget').value;
+      const cards = document.getElementById('promptCards');
+      if (target === 'comfyui') {
+        const jsonText = JSON.stringify(compiled, null, 2);
+        cards.innerHTML = `<div class="prompt-card"><div class="prompt-card-head"><strong>ComfyUI Batch JSON (${compiled.length} shots)</strong><button class="copy-mini" id="copyComfy">复制 JSON</button></div><pre class="prompt-text">${escapeHtml(jsonText)}</pre></div>`;
+        document.getElementById('copyComfy').onclick = () => { navigator.clipboard.writeText(jsonText); showToast('已复制 ComfyUI JSON'); };
+      } else {
+        cards.innerHTML = compiled.map((c, idx) => `
+          <div class="prompt-card">
+            <div class="prompt-card-head">
+              <strong>Shot #${c.shotId} · ${escapeHtml(c.cameraShot)}</strong>
+              <button class="copy-mini" data-copy-shot="${idx}">复制本镜</button>
+            </div>
+            <pre class="prompt-text">${escapeHtml(c.positive)}</pre>
+            <p class="neg-text">Negative: ${escapeHtml(c.negative)}</p>
+          </div>
+        `).join('');
+        cards.querySelectorAll('[data-copy-shot]').forEach(btn => {
+          btn.onclick = () => {
+            const c = compiled[Number(btn.dataset.copyShot)];
+            navigator.clipboard.writeText(`${c.positive}\n\nNegative: ${c.negative}`);
+            showToast(`已复制 Shot #${c.shotId} 提示词`);
+          };
+        });
+      }
+      window._lastCompiled = compiled;
+    }
+
+    // Event bindings
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state = structuredClone(PRESETS[btn.dataset.preset]);
+        document.getElementById('selStyle').value = state.board.stylePreset || 'webtoon';
+        document.getElementById('selAr').value = state.board.aspectRatio || '3:4';
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['visual', 'bible', 'json'].forEach(t => {
+          document.getElementById('tab-' + t).style.display = btn.dataset.tab === t ? 'block' : 'none';
+        });
+      });
+    });
+
+    document.getElementById('rawJsonEditor').addEventListener('input', e => {
+      try {
+        const parsed = JSON.parse(e.target.value);
+        if (!Array.isArray(parsed.shots)) throw new Error('JSON 必须包含 shots 数组');
+        state.board = parsed;
+        document.getElementById('jsonErrorMsg').textContent = '';
+        renderAll(true);
+      } catch (err) {
+        document.getElementById('jsonErrorMsg').textContent = 'JSON 解析错误：' + err.message;
+      }
+    });
+
+    document.getElementById('btnAddShot').addEventListener('click', () => {
+      const nextId = state.board.shots.length + 1;
+      state.board.shots.push({
+        shotId: nextId,
+        sourceText: '补充原文片段',
+        narrativeGoal: '推进剧情节拍',
+        cameraShot: '中近景',
+        characters: state.bible.characters[0] ? [state.bible.characters[0].id] : [],
+        sceneState: '延续当前场景光线与表情',
+        singleAction: '角色做出一个清晰的定格动作',
+        dialogue: [],
+        continuityCheck: `延续第 ${nextId - 1} 镜场景空间、服饰配色与道具归属。`
+      });
+      renderAll();
+      showToast(`已新增 Shot #${nextId}`);
+    });
+
+    ['selStyle', 'selLang', 'selTarget', 'selAr'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderLintAndPrompts);
+    });
+
+    document.getElementById('btnCopyAll').addEventListener('click', () => {
+      const list = window._lastCompiled || [];
+      const text = list.map(c => `### Shot #${c.shotId} (${c.cameraShot})\nPositive: ${c.positive}\nNegative: ${c.negative}`).join('\n\n');
+      navigator.clipboard.writeText(text);
+      showToast(`已复制全部 ${list.length} 镜提示词`);
+    });
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast(`已导出 ${filename}`);
+    }
+
+    document.getElementById('btnExportJson').onclick = () =>
+      downloadFile('storyboard.json', JSON.stringify(state.board, null, 2) + '\n', 'application/json');
+
+    document.getElementById('btnExportMd').onclick = () => {
+      const rows = [
+        `# ${state.board.title}`,
+        '',
+        '| 镜头 | 原文依据 | 景别与视角 | 出场角色 | 单镜动作 | 对白与旁白 | 连续性检查 |',
+        '| --- | --- | --- | --- | --- | --- | --- |',
+        ...state.board.shots.map(s => `| ${s.shotId} | ${(s.sourceText || '').replace(/\|/g, '\\|')} | ${s.cameraShot} | ${(s.characters || []).join(', ')} | ${s.singleAction} | ${(s.dialogue || []).map(d => `${d.speaker}：“${d.text}”`).join(' / ') || '无'} | ${s.continuityCheck} |`)
+      ];
+      downloadFile('storyboard.md', rows.join('\n') + '\n', 'text/markdown;charset=utf-8');
+    };
+
+    document.getElementById('btnExportCsv').onclick = () => {
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [
+        ['镜头编号','原文依据','叙事目的','景别与视角','出场角色','单镜动作','对白与旁白','连续性检查'].map(esc).join(','),
+        ...state.board.shots.map(s => [
+          s.shotId, s.sourceText, s.narrativeGoal, s.cameraShot,
+          (s.characters || []).join('; '), s.singleAction,
+          (s.dialogue || []).map(d => `${d.speaker}：“${d.text}”`).join(' / ') || '无',
+          s.continuityCheck
+        ].map(esc).join(','))
+      ];
+      downloadFile('storyboard.csv', '\uFEFF' + lines.join('\n') + '\n', 'text/csv;charset=utf-8');
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>

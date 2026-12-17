@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "project": "雨中站台",
+  "artStyle": "healing",
+  "characters": [
+    {
+      "id": "lin_yao",
+      "name": "林遥",
+      "aliases": ["她"],
+      "role": "protagonist",
+      "fixedTraits": {
+        "ageGender": "20岁女大学生",
+        "hair": "利落短黑发，发梢微湿",
+        "appearance": "清澈杏眼，表情自然生动",
+        "outfit": "宽松白色棉质衬衫、深蓝百褶裙、亮黄色双肩背包",
+        "signatureProps": ["黄色双肩背包", "棕色皮面笔记本（第4镜起持有）"],
+        "colorPalette": ["#FFFFFF", "#F4C430", "#2B3A67", "#7A4928"]
+      },
+      "promptTag": "20yo East Asian female college student, short black bob hair slightly damp, white cotton shirt, dark blue skirt, bright yellow backpack",
+      "negativeTraits": ["long hair", "missing yellow backpack", "wrong notebook color"]
+    },
+    {
+      "id": "umbrella_youth",
+      "name": "撑伞年轻人",
+      "aliases": ["年轻人"],
+      "role": "supporting",
+      "fixedTraits": {
+        "ageGender": "24岁男性",
+        "hair": "微蓬棕色短发",
+        "appearance": "温和眉眼，礼貌微笑",
+        "outfit": "深灰色长风衣外套、米色针织衫、黑色长裤",
+        "signatureProps": ["深蓝色长柄雨伞", "棕色皮面笔记本（第3镜持有）"],
+        "colorPalette": ["#4A4E54", "#1B365D", "#6F4E37"]
+      },
+      "promptTag": "24yo East Asian young man, short brown hair, dark gray trench coat over beige knit sweater, holding a dark blue umbrella",
+      "negativeTraits": ["black hair", "red umbrella", "missing coat"]
+    },
+    {
+      "id": "orange_cat",
+      "name": "橘猫",
+      "aliases": ["小橘"],
+      "role": "companion",
+      "fixedTraits": {
+        "ageGender": "成年圆脸橘猫",
+        "hair": "橘白相间短毛，额头带浅色虎斑纹",
+        "appearance": "毛茸茸圆眼，好奇探头",
+        "outfit": "无衣物，天然橘白毛色",
+        "signatureProps": [],
+        "colorPalette": ["#F29F3D", "#FFF6E9"]
+      },
+      "promptTag": "plump orange-and-white tabby cat with curious round eyes sheltering under a station bench",
+      "negativeTraits": ["black cat", "dog"]
+    }
+  ]
+}

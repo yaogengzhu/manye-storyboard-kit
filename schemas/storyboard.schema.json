@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yaogengzhu.github.io/manye-storyboard-kit/schemas/storyboard.schema.json",
+  "title": "Manye 8-Field Comic Storyboard",
+  "description": "Structured 8-field storyboard specification for turning fiction into consistent sequential comic panels.",
+  "type": "object",
+  "required": ["version", "title", "shots"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "genre": {
+      "type": "string",
+      "description": "Story genre, e.g. healing, slice-of-life, gufeng, suspense, romance, stickman-explainer"
+    },
+    "stylePreset": {
+      "type": "string",
+      "description": "Recommended style preset key (healing, gufeng, suspense, romance, stickman, manga-bw, webtoon)"
+    },
+    "aspectRatio": {
+      "type": "string",
+      "enum": ["9:16", "3:4", "4:5", "1:1", "16:9", "2:3"],
+      "default": "3:4"
+    },
+    "characterBible": {
+      "type": "string",
+      "description": "Relative path to character-bible.json"
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "shotId",
+          "sourceText",
+          "narrativeGoal",
+          "cameraShot",
+          "characters",
+          "singleAction",
+          "dialogue",
+          "continuityCheck"
+        ],
+        "properties": {
+          "shotId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Field 1: Sequential shot number"
+          },
+          "sourceText": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Field 2: Exact excerpt from the original novel/story"
+          },
+          "narrativeGoal": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Field 3: Story beat or emotional purpose of this shot"
+          },
+          "cameraShot": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Field 4: Framing and camera angle (e.g. Wide shot, Medium close-up, Over-the-shoulder)"
+          },
+          "characters": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Field 5: Character IDs present in this shot (matching character-bible.json)"
+          },
+          "sceneState": {
+            "type": "string",
+            "description": "Temporary expressions, poses, lighting, or held items unique to this shot"
+          },
+          "singleAction": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Field 6: One clear primary visual action per panel (avoid cramming sequential beats)"
+          },
+          "dialogue": {
+            "type": "array",
+            "description": "Field 7: Spoken lines, narration, or SFX with explicit speaker attribution",
+            "items": {
+              "type": "object",
+              "required": ["speaker", "text"],
+              "properties": {
+                "speaker": { "type": "string", "minLength": 1 },
+                "type": {
+                  "type": "string",
+                  "enum": ["speech", "thought", "narration", "sfx"],
+                  "default": "speech"
+                },
+                "text": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "continuityCheck": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Field 8: Explicit verification of setting, left/right positions, outfits, and prop ownership relative to adjacent shots"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+name: Validate Storyboard Kit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Lint all worked examples (strict)
+        run: |
+          node bin/storyboard-kit.mjs lint examples/01-fridge-monster/storyboard.json --strict
+          node bin/storyboard-kit.mjs lint examples/02-rainy-platform/storyboard.json --strict
+          node bin/storyboard-kit.mjs lint examples/03-ancient-inn/storyboard.json --strict
+          node bin/storyboard-kit.mjs lint examples/04-stickman-explainer/storyboard.json --strict
+
+      - name: Verify prompt compiler & exporters
+        run: |
+          node bin/storyboard-kit.mjs styles
+          node bin/storyboard-kit.mjs compile examples/01-fridge-monster/storyboard.json --style healing --lang zh > /dev/null
+          node bin/storyboard-kit.mjs compile examples/03-ancient-inn/storyboard.json --style gufeng --lang en --target midjourney > /dev/null
+          node bin/storyboard-kit.mjs compile examples/04-stickman-explainer/storyboard.json --style stickman --lang en --target comfyui > /dev/null
+          node bin/storyboard-kit.mjs export examples/02-rainy-platform/storyboard.json --format md > /dev/null
+          node bin/storyboard-kit.mjs export examples/02-rainy-platform/storyboard.json --format csv > /dev/null

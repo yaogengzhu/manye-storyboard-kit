@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "title": "雨中站台（六镜连续性标准示范）",
+  "genre": "slice-of-life",
+  "stylePreset": "healing",
+  "aspectRatio": "3:4",
+  "characterBible": "./character-bible.json",
+  "shots": [
+    {
+      "shotId": 1,
+      "sourceText": "林遥跑回雨中的站台，发现长椅上的笔记本不见了。",
+      "narrativeGoal": "建立雨天站台与空长椅的空间关系",
+      "cameraShot": "远景（站台棚檐下微仰拍）",
+      "characters": ["lin_yao"],
+      "sceneState": "细雨斜落，站台地面湿润反光，右侧木质长椅完全空着；林遥从左侧气喘吁吁跑入雨棚下",
+      "singleAction": "林遥背着黄色背包跑到雨中空长椅前刹住脚步",
+      "dialogue": [],
+      "continuityCheck": "首镜建置：站台木质长椅位于画面右侧且空无一物，林遥从左侧入画，短黑发、白衬衫、黄色背包完整可见。"
+    },
+    {
+      "shotId": 2,
+      "sourceText": "她停下来，低声说：“我的本子呢？”",
+      "narrativeGoal": "聚焦主角发现物件遗失的焦急情绪",
+      "cameraShot": "中近景（侧面微俯拍）",
+      "characters": ["lin_yao"],
+      "sceneState": "林遥微喘低头盯着空荡荡的长椅木面，肩头略湿，神色焦急",
+      "singleAction": "林遥低头凝视空长椅面轻声自语",
+      "dialogue": [
+        { "speaker": "林遥", "type": "speech", "text": "我的本子呢？" }
+      ],
+      "continuityCheck": "延续第 1 镜站台雨棚光影、黄色背包肩带与空木长椅位置，棕色笔记本尚未出现。"
+    },
+    {
+      "shotId": 3,
+      "sourceText": "一个撑伞的年轻人把本子递过来，问她：“是在找这个吗？”",
+      "narrativeGoal": "引入新角色与核心道具棕色笔记本",
+      "cameraShot": "双人中景（平视对切）",
+      "characters": ["lin_yao", "umbrella_youth"],
+      "sceneState": "年轻人站在画面右侧撑着深蓝雨伞，左手拿着棕色皮面笔记本向左侧林遥递出，神情温和",
+      "singleAction": "撑伞年轻人将棕色笔记本递向面前的林遥",
+      "dialogue": [
+        { "speaker": "撑伞年轻人", "type": "speech", "text": "是在找这个吗？" }
+      ],
+      "continuityCheck": "延续林遥在左的站位，棕色笔记本此时仍由右侧深灰外套年轻人手持，深蓝雨伞清晰可见。"
+    },
+    {
+      "shotId": 4,
+      "sourceText": "林遥接过本子",
+      "narrativeGoal": "用特写完成核心道具的明确交接，防止下镜穿帮",
+      "cameraShot": "手部特写（浅景深雨景虚化）",
+      "characters": ["lin_yao", "umbrella_youth"],
+      "sceneState": "林遥白衬衫袖口双手握住棕色笔记本，年轻人深灰风衣袖口正准备松手",
+      "singleAction": "林遥双手接稳同一本棕色皮面笔记本",
+      "dialogue": [],
+      "continuityCheck": "交接同一本棕色皮面笔记本，左侧白衬衫袖口与右侧深灰风衣袖口方向严格承接第 3 镜。"
+    },
+    {
+      "shotId": 5,
+      "sourceText": "松了口气：“谢谢，刚才太着急了。”",
+      "narrativeGoal": "释放紧张感并传递善意互动",
+      "cameraShot": "近景（林遥正面微侧）",
+      "characters": ["lin_yao"],
+      "sceneState": "林遥把棕色笔记本紧紧抱在胸前，长舒一口气露出放松笑容",
+      "singleAction": "林遥怀抱棕色笔记本抬头微笑道谢",
+      "dialogue": [
+        { "speaker": "林遥", "type": "speech", "text": "谢谢，刚才太着急了。" }
+      ],
+      "continuityCheck": "棕色笔记本已转移至林遥怀中，短黑发、白衬衫与黄色背包肩带与前四镜完全一致。"
+    },
+    {
+      "shotId": 6,
+      "sourceText": "椅子下的橘猫探出头叫了一声，两人一起低头看它。",
+      "narrativeGoal": "温暖余韵收尾，完整闭合站台空间",
+      "cameraShot": "低机位中景（贴近长椅底部视角）",
+      "characters": ["lin_yao", "umbrella_youth", "orange_cat"],
+      "sceneState": "前景木质长椅下方探出一只干燥蓬松的橘猫仰头轻叫，后景林遥抱本子、年轻人收伞共同弯腰低头微笑",
+      "singleAction": "橘猫从长椅下探头轻叫，两人一同低头微笑望向它",
+      "dialogue": [
+        { "speaker": "拟声", "type": "sfx", "text": "喵～" }
+      ],
+      "continuityCheck": "回到同一雨中站台与木质长椅，林遥怀抱棕色本子站左、深灰外套年轻人持深蓝伞站右，空间和道具闭环无穿帮。"
+    }
+  ]
+}
