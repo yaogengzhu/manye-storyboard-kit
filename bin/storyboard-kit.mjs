@@ -22,7 +22,7 @@ Style presets:
 
 Online Workbench & Guides:
   Interactive Demo: https://yaogengzhu.github.io/manye-storyboard-kit/
-  Manye Studio:     https://manye.cc/
+  Manye AI:     https://manye.cc/
 `;
 
 function parseArgs(argv) {

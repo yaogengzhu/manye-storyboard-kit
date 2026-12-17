@@ -1,7 +1,7 @@
 # 系统提示词：中文小说转 8 字段标准漫画分镜（JSON / Markdown）
 
 > 可直接复制到 **ChatGPT / Claude / DeepSeek / Kimi / 通义千问** 的系统提示词或对话首条消息中使用。
-> 产出结果完全符合本仓库的 [`schemas/storyboard.schema.json`](../schemas/storyboard.schema.json)，可直接交给 `storyboard-kit lint` 自动体检，或参考 [漫页 Studio 免费分镜模板教程](https://manye.cc/guides/storyboard-template)。
+> 产出结果完全符合本仓库的 [`schemas/storyboard.schema.json`](../schemas/storyboard.schema.json)，可直接交给 `storyboard-kit lint` 自动体检，或参考 [漫页AI 免费分镜模板教程](https://manye.cc/guides/storyboard-template)。
 
 ---
 

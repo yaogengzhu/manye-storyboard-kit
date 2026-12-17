@@ -4,7 +4,7 @@
   "description": "Open-source 8-field AI comic storyboard specification, continuity linter, prompt compiler, LLM prompt pack, and Agent Skill for novel-to-comic workflows.",
   "type": "module",
   "license": "MIT",
-  "author": "Manye Studio (https://manye.cc)",
+  "author": "Manye AI (https://manye.cc)",
   "homepage": "https://yaogengzhu.github.io/manye-storyboard-kit/",
   "repository": {
     "type": "git",

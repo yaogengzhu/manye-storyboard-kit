@@ -1,6 +1,6 @@
 ---
 name: manye-storyboard-kit
-description: Convert fiction or scripts into validated 8-field AI comic storyboards with a Character Bible, run continuity linting, and compile image generation prompts for Midjourney, Flux, ComfyUI, or Manye Studio. Use when the user asks to turn a novel/story into manga/comic panels, fix character drift, split multi-action scenes, or audit comic storyboards.
+description: Convert fiction or scripts into validated 8-field AI comic storyboards with a Character Bible, run continuity linting, and compile image generation prompts for Midjourney, Flux, ComfyUI, or Manye AI. Use when the user asks to turn a novel/story into manga/comic panels, fix character drift, split multi-action scenes, or audit comic storyboards.
 ---
 
 # Manye Storyboard Kit Skill

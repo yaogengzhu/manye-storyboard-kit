@@ -6,7 +6,7 @@
 
 **Open-source 8-field AI comic storyboard specification, continuity linter CLI, prompt compiler, LLM prompt pack, and AI Agent Skill for novel-to-comic workflows.**
 
-[中文 README](./README.md) · [**Interactive Web Workbench (GitHub Pages)**](https://yaogengzhu.github.io/manye-storyboard-kit/) · [Manye Studio](https://manye.cc/) · [66 Comic Styles](https://manye.cc/comic-styles)
+[中文 README](./README.md) · [**Interactive Web Workbench (GitHub Pages)**](https://yaogengzhu.github.io/manye-storyboard-kit/) · [Manye AI](https://manye.cc/) · [66 Comic Styles](https://manye.cc/comic-styles)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141c19.svg?style=flat-square)](./LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-3c873a?style=flat-square&logo=node.js&logoColor=white)](./package.json)
@@ -21,7 +21,7 @@
 
 Feeding raw prose straight into AI image generators usually fails in four predictable ways: **character face/outfit drift across pages, multiple sequential actions crammed into one static panel, disappearing props, and unreadable walls of bubble text on mobile screens**.
 
-**Manye Storyboard Kit** open-sources the structured storyboarding spec and pre-generation QA tooling behind [Manye Studio](https://manye.cc/). It works with **any** image pipeline — **Midjourney, Flux, SDXL, ComfyUI, or online studios**:
+**Manye Storyboard Kit** open-sources the structured storyboarding spec and pre-generation QA tooling behind [Manye AI](https://manye.cc/). It works with **any** image pipeline — **Midjourney, Flux, SDXL, ComfyUI, or online studios**:
 
 - **Formal JSON Schemas**: [`character-bible.schema.json`](./schemas/character-bible.schema.json) (separating immutable `fixedTraits` from per-panel `sceneState`) + [`storyboard.schema.json`](./schemas/storyboard.schema.json) (8-field sequential comic storyboard spec).
 - **Zero-Dependency Node.js CLI**: `storyboard-kit lint` runs **10 practical continuity & comic-craft checks** before you spend GPU time or credits.
@@ -106,7 +106,7 @@ node bin/storyboard-kit.mjs init ./my-chapter-01
 
 ## Related Online Studio & Guides
 
-This open-source toolkit handles **storyboarding, continuity QA, and prompt compilation** independently of any model provider. If you prefer an end-to-end browser studio for Chinese fiction (character reference locking, 66 comic art styles, single-page regeneration, and ordered ZIP/long-strip export), check out [Manye Studio (`manye.cc`)](https://manye.cc/) and its free no-login guides (in Chinese):
+This open-source toolkit handles **storyboarding, continuity QA, and prompt compilation** independently of any model provider. If you prefer an end-to-end browser studio for Chinese fiction (character reference locking, 66 comic art styles, single-page regeneration, and ordered ZIP/long-strip export), check out [Manye AI (`manye.cc`)](https://manye.cc/) and its free no-login guides (in Chinese):
 
 - [Online Novel-to-Comic Studio Overview](https://manye.cc/features/novel-to-comic)
 - [66 Original Comic Art Styles Gallery](https://manye.cc/comic-styles)
