@@ -6,7 +6,7 @@
 
 **开源 · 零依赖 CLI · 在线交互工作台 · LLM 提示词包 · AI Agent Skill**
 
-[English README](./README.en.md) · [**在线免费试用工作台 (GitHub Pages)**](https://yaogengzhu.github.io/manye-storyboard-kit/) · [漫页AI 官网](https://manye.cc/) · [66 款漫画画风图鉴](https://manye.cc/comic-styles) · [免费创作教程](https://manye.cc/learn)
+[English README](./README.en.md) · [**在线免费试用工作台 (GitHub Pages)**](https://yaogengzhu.github.io/manye-storyboard-kit/) · [漫页AI 官网](https://manye.cc/) · [3366 款漫画画风图鉴](https://manye.cc/comic-styles) · [免费创作教程](https://manye.cc/learn)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141c19.svg?style=flat-square)](./LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-3c873a?style=flat-square&logo=node.js&logoColor=white)](./package.json)
@@ -123,13 +123,13 @@ node bin/storyboard-kit.mjs init ./my-chapter-01
 
 本开源仓库专注于**分镜规范、脚本校验与提示词编译**，本身不捆绑任何私有模型或付费服务，可搭配任意本地或云端绘图工作流使用。
 
-如果你希望在浏览器里直接跑完「**导入小说/TXT → 角色定妆参考 → 分镜编辑 → 66 款原创画风选型 → 试生成与单页重绘 → 顺序打包导出 ZIP / 长图**」完整出图流程，可以访问项目发起方 **[漫页AI（manye.cc）](https://manye.cc/)**，或免费免登录阅读以下方法论指南：
+如果你希望在浏览器里直接跑完「**导入小说/TXT → 角色定妆参考 → 分镜编辑 → 366 款原创画风选型 → 试生成与单页重绘 → 顺序打包导出 ZIP / 长图**」完整出图流程，可以访问项目发起方 **[漫页AI（manye.cc）](https://manye.cc/)**，或免费免登录阅读以下方法论指南：
 
 | 专题方向 | 免登录公开入口 |
 | --- | --- |
 | 小说转漫画全流程工作台说明 | [漫页AI 工具说明](https://manye.cc/features/novel-to-comic) |
 | 小说推文漫画制作专题 | [小说推文漫画专题](https://manye.cc/features/novel-promotion) |
-| 66 款原创漫画画风实拍图鉴 | [画风图鉴](https://manye.cc/comic-styles)（含 [古风](https://manye.cc/comic-styles/gufeng) · [治愈](https://manye.cc/comic-styles/healing) · [火柴人](https://manye.cc/comic-styles/stickman) · [悬疑](https://manye.cc/comic-styles/horror) · [言情](https://manye.cc/comic-styles/romance)） |
+| 366 款原创漫画画风实拍图鉴 | [画风图鉴](https://manye.cc/comic-styles)（含 [古风](https://manye.cc/comic-styles/gufeng) · [治愈](https://manye.cc/comic-styles/healing) · [火柴人](https://manye.cc/comic-styles/stickman) · [悬疑](https://manye.cc/comic-styles/horror) · [言情](https://manye.cc/comic-styles/romance)） |
 | 8 字段分镜文本模板与六镜案例 | [免费分镜模板教程](https://manye.cc/guides/storyboard-template) |
 | 多动作拆镜与画面提示词写法 | [漫画提示词写法指南](https://manye.cc/guides/comic-prompts) |
 | 固定特征与剧情状态分离防换脸 | [人物一致性检查指南](https://manye.cc/guides/character-consistency) |

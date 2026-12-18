@@ -6,7 +6,7 @@
 
 **Open-source 8-field AI comic storyboard specification, continuity linter CLI, prompt compiler, LLM prompt pack, and AI Agent Skill for novel-to-comic workflows.**
 
-[中文 README](./README.md) · [**Interactive Web Workbench (GitHub Pages)**](https://yaogengzhu.github.io/manye-storyboard-kit/) · [Manye AI](https://manye.cc/) · [66 Comic Styles](https://manye.cc/comic-styles)
+[中文 README](./README.md) · [**Interactive Web Workbench (GitHub Pages)**](https://yaogengzhu.github.io/manye-storyboard-kit/) · [Manye AI](https://manye.cc/) · [366 Comic Styles](https://manye.cc/comic-styles)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141c19.svg?style=flat-square)](./LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-3c873a?style=flat-square&logo=node.js&logoColor=white)](./package.json)

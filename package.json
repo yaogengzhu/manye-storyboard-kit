@@ -1,6 +1,6 @@
 {
   "name": "manye-storyboard-kit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Open-source 8-field AI comic storyboard specification, continuity linter, prompt compiler, LLM prompt pack, and Agent Skill for novel-to-comic workflows.",
   "type": "module",
   "license": "MIT",
@@ -34,5 +34,11 @@
   "scripts": {
     "lint:examples": "node bin/storyboard-kit.mjs lint examples/01-fridge-monster/storyboard.json && node bin/storyboard-kit.mjs lint examples/02-rainy-platform/storyboard.json && node bin/storyboard-kit.mjs lint examples/03-ancient-inn/storyboard.json && node bin/storyboard-kit.mjs lint examples/04-stickman-explainer/storyboard.json",
     "compile:demo": "node bin/storyboard-kit.mjs compile examples/01-fridge-monster/storyboard.json --style healing"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
   }
 }
