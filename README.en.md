@@ -119,3 +119,12 @@ This open-source toolkit handles **storyboarding, continuity QA, and prompt comp
 ## Contributing & License
 
 Contributions (new genre examples, lint rules, engine prompt adapters, or translations) are welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md). Licensed under [MIT](./LICENSE).
+
+---
+
+## Official Documentation & Engineering Write-ups
+
+- **Full Documentation (Read the Docs)**: [manye-storyboard-kit.readthedocs.io](https://manye-storyboard-kit.readthedocs.io/en/latest/)
+- **Engineering Deep Dives (DEV.to)**: [Why Multi-Panel AI Comics Break Consistency & 8-Field Linter](https://dev.to/yaogengzhu/why-multi-panel-ai-comics-break-consistency-and-the-zero-dependency-8-field-storyboard-linter-we-33gl) | [Compiling Multi-Engine Prompts & Shipping an Agent Skill](https://dev.to/yaogengzhu/compiling-multi-engine-ai-comic-prompts-midjourney-flux-comfyui-from-structured-json-3ffe)
+- **Quick Reference Specs**: [HackMD Spec](https://hackmd.io/@yaogengzhu/manye-storyboard-kit) | [Telegraph Overview](https://telegra.ph/Manye-Storyboard-Kit-8-Field-AI-Comic-Storyboard-Spec--Zero-Dependency-Continuity-Linter-12-18) | [GitHub Gist Starter Template](https://gist.github.com/yaogengzhu/6d69cb8c97b020c0c9e27f863bb574dc)
+- **Live Sandbox & Registries**: [StackBlitz Sandbox](https://stackblitz.com/github/yaogengzhu/manye-storyboard-kit) | [LibHunt](https://www.libhunt.com/r/manye-storyboard-kit) | [AgentSkill.sh](https://agentskill.sh/@yaogengzhu/storyboard-kit)

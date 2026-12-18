@@ -144,3 +144,12 @@ node bin/storyboard-kit.mjs init ./my-chapter-01
 欢迎提交 Pull Request 补充新的题材分镜案例、Lint 体检规则、ComfyUI / Flux 适配模板或英文翻译，详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 本仓库代码、Schema、提示词与示例采用 [MIT License](./LICENSE) 开源。如果这套分镜工具包帮你省下了反复返工重画的时间，欢迎点一颗 **Star ⭐** 支持！
+
+---
+
+## 官方文档与技术延伸阅读
+
+- **Read the Docs 完整技术文档**：[manye-storyboard-kit.readthedocs.io](https://manye-storyboard-kit.readthedocs.io/en/latest/)
+- **工程实战长文（DEV.to）**：[为什么多格 AI 漫画容易跨页换脸及 8 字段 Linter 设计](https://dev.to/yaogengzhu/why-multi-panel-ai-comics-break-consistency-and-the-zero-dependency-8-field-storyboard-linter-we-33gl) ｜ [从结构化 JSON 编译多引擎漫画提示词与 Agent Skill](https://dev.to/yaogengzhu/compiling-multi-engine-ai-comic-prompts-midjourney-flux-comfyui-from-structured-json-3ffe)
+- **公开分镜规范速查**：[HackMD 在线规范](https://hackmd.io/@yaogengzhu/manye-storyboard-kit) ｜ [Telegraph 技术概览](https://telegra.ph/Manye-Storyboard-Kit-8-Field-AI-Comic-Storyboard-Spec--Zero-Dependency-Continuity-Linter-12-18) ｜ [GitHub Gist 起始模板](https://gist.github.com/yaogengzhu/6d69cb8c97b020c0c9e27f863bb574dc)
+- **在线运行与开源目录**：[StackBlitz 实时沙盒](https://stackblitz.com/github/yaogengzhu/manye-storyboard-kit) ｜ [LibHunt 开源页](https://www.libhunt.com/r/manye-storyboard-kit) ｜ [AgentSkill.sh 技能页](https://agentskill.sh/@yaogengzhu/storyboard-kit)
