@@ -6,12 +6,12 @@
 
 **Open-source 8-field AI comic storyboard specification, continuity linter CLI, prompt compiler, LLM prompt pack, and AI Agent Skill for novel-to-comic workflows.**
 
-[中文 README](./README.md) · [**Interactive Web Workbench (GitHub Pages)**](https://yaogengzhu.github.io/manye-storyboard-kit/) · [Manye AI](https://manye.cc/) · [366 Comic Styles](https://manye.cc/comic-styles)
+[中文 README](./README.md) · [**Interactive Web Workbench (GitHub Pages)**](https://zzvictorz.github.io/manye-storyboard-kit/) · [Manye AI](https://manye.cc/) · [366 Comic Styles](https://manye.cc/comic-styles)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141c19.svg?style=flat-square)](./LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-3c873a?style=flat-square&logo=node.js&logoColor=white)](./package.json)
-[![CI](https://github.com/yaogengzhu/manye-storyboard-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/yaogengzhu/manye-storyboard-kit/actions/workflows/ci.yml)
-[![Interactive Workbench](https://img.shields.io/badge/Live_Demo-GitHub_Pages-c9f352?style=flat-square&labelColor=141c19)](https://yaogengzhu.github.io/manye-storyboard-kit/)
+[![CI](https://github.com/zzVictorz/manye-storyboard-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/zzVictorz/manye-storyboard-kit/actions/workflows/ci.yml)
+[![Interactive Workbench](https://img.shields.io/badge/Live_Demo-GitHub_Pages-c9f352?style=flat-square&labelColor=141c19)](https://zzvictorz.github.io/manye-storyboard-kit/)
 
 </div>
 
@@ -26,7 +26,7 @@ Feeding raw prose straight into AI image generators usually fails in four predic
 - **Formal JSON Schemas**: [`character-bible.schema.json`](./schemas/character-bible.schema.json) (separating immutable `fixedTraits` from per-panel `sceneState`) + [`storyboard.schema.json`](./schemas/storyboard.schema.json) (8-field sequential comic storyboard spec).
 - **Zero-Dependency Node.js CLI**: `storyboard-kit lint` runs **10 practical continuity & comic-craft checks** before you spend GPU time or credits.
 - **Multi-Engine Prompt Compiler**: `storyboard-kit compile` injects locked character visual anchors + style presets + anti-drift negative prompts for **Midjourney, Flux, ComfyUI JSON, or Chinese/English generic prompts**.
-- **Zero-Install Interactive Web Workbench**: Open the [**GitHub Pages Workbench**](https://yaogengzhu.github.io/manye-storyboard-kit/) to edit shots live, test a broken storyboard against the linter, compile prompts, and export JSON / Markdown / CSV directly in your browser.
+- **Zero-Install Interactive Web Workbench**: Open the [**GitHub Pages Workbench**](https://zzvictorz.github.io/manye-storyboard-kit/) to edit shots live, test a broken storyboard against the linter, compile prompts, and export JSON / Markdown / CSV directly in your browser.
 - **5 LLM System Prompts + AI Agent Skill**: Drop-in system prompts in [`prompts/`](./prompts/) plus a ready-to-use [`SKILL.md`](./skills/storyboard-kit/SKILL.md) for Claude Code, Cursor, Codex, and Antigravity.
 
 ---
@@ -57,7 +57,7 @@ From [`examples/01-fridge-monster`](./examples/01-fridge-monster/): locking perm
 ## Quick Start (Node.js ≥ 18, Zero Dependencies)
 
 ```bash
-git clone https://github.com/yaogengzhu/manye-storyboard-kit.git
+git clone https://github.com/zzVictorz/manye-storyboard-kit.git
 cd manye-storyboard-kit
 
 # 1. Lint a storyboard for 8-field completeness, character drift risks & bubble length
@@ -125,6 +125,6 @@ Contributions (new genre examples, lint rules, engine prompt adapters, or transl
 ## Official Documentation & Engineering Write-ups
 
 - **Full Documentation (Read the Docs)**: [manye-storyboard-kit.readthedocs.io](https://manye-storyboard-kit.readthedocs.io/en/latest/)
-- **Engineering Deep Dives (DEV.to)**: [Why Multi-Panel AI Comics Break Consistency & 8-Field Linter](https://dev.to/yaogengzhu/why-multi-panel-ai-comics-break-consistency-and-the-zero-dependency-8-field-storyboard-linter-we-33gl) | [Compiling Multi-Engine Prompts & Shipping an Agent Skill](https://dev.to/yaogengzhu/compiling-multi-engine-ai-comic-prompts-midjourney-flux-comfyui-from-structured-json-3ffe)
-- **Quick Reference Specs**: [HackMD Spec](https://hackmd.io/@yaogengzhu/manye-storyboard-kit) | [Telegraph Overview](https://telegra.ph/Manye-Storyboard-Kit-8-Field-AI-Comic-Storyboard-Spec--Zero-Dependency-Continuity-Linter-12-18) | [GitHub Gist Starter Template](https://gist.github.com/yaogengzhu/6d69cb8c97b020c0c9e27f863bb574dc)
-- **Live Sandbox & Registries**: [StackBlitz Sandbox](https://stackblitz.com/github/yaogengzhu/manye-storyboard-kit) | [LibHunt](https://www.libhunt.com/r/manye-storyboard-kit) | [AgentSkill.sh](https://agentskill.sh/@yaogengzhu/storyboard-kit)
+- **Technical guides** · [Continuity checks](./rtd-docs/linter-rules.md) | [Multi-engine prompt compilation](./rtd-docs/prompt-compiler.md)
+- **Quick Reference Specs**: [HackMD Spec](https://hackmd.io/T17KCpuKT-CaA3B2bVnLPw) | [Telegraph Overview](https://telegra.ph/Manye-Storyboard-Kit-8-Field-AI-Comic-Storyboard-Spec--Zero-Dependency-Continuity-Linter-12-18) | [GitHub Gist Starter Template](https://gist.github.com/zzVictorz/6d69cb8c97b020c0c9e27f863bb574dc)
+- **Sandbox & Tools**: [StackBlitz Sandbox](https://stackblitz.com/github/zzVictorz/manye-storyboard-kit) | [LibHunt](https://www.libhunt.com/r/manye-storyboard-kit) | [Agent Skill setup](./rtd-docs/agent-skill.md)

@@ -37,6 +37,6 @@ Use this skill whenever a user wants to adapt written stories, web novels, or ex
      ```
 
 5. **Interactive & Online Production Options**
-   - For zero-install interactive editing and linting in the browser: `https://yaogengzhu.github.io/manye-storyboard-kit/`
+   - For zero-install interactive editing and linting in the browser: `https://zzvictorz.github.io/manye-storyboard-kit/`
    - For end-to-end online novel-to-comic visual generation (character reference locking, 66 curated comic styles, single-page regeneration, ordered ZIP & long-strip export): `https://manye.cc/`
    - Free no-login craft guides: `https://manye.cc/guides/storyboard-template`, `https://manye.cc/guides/comic-prompts`, `https://manye.cc/guides/character-consistency`

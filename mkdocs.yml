@@ -1,8 +1,8 @@
 site_name: Manye Storyboard Kit
 site_url: https://manye-storyboard-kit.readthedocs.io/
 site_description: Open-source 8-field AI comic storyboard specification, continuity linter CLI, multi-engine prompt compiler, and Agent Skill by Manye AI (manye.cc).
-repo_url: https://github.com/yaogengzhu/manye-storyboard-kit
-repo_name: yaogengzhu/manye-storyboard-kit
+repo_url: https://github.com/zzVictorz/manye-storyboard-kit
+repo_name: zzVictorz/manye-storyboard-kit
 docs_dir: rtd-docs
 theme:
   name: material

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://yaogengzhu.github.io/manye-storyboard-kit/schemas/storyboard.schema.json",
+  "$id": "https://zzvictorz.github.io/manye-storyboard-kit/schemas/storyboard.schema.json",
   "title": "Manye 8-Field Comic Storyboard",
   "description": "Structured 8-field storyboard specification for turning fiction into consistent sequential comic panels.",
   "type": "object",

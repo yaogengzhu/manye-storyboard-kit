@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://yaogengzhu.github.io/manye-storyboard-kit/schemas/character-bible.schema.json",
+  "$id": "https://zzvictorz.github.io/manye-storyboard-kit/schemas/character-bible.schema.json",
   "title": "Manye Character Bible",
   "description": "Separates immutable visual identity (fixedTraits) from mutable per-panel states (defaultState) to prevent AI character drift across sequential comic panels.",
   "type": "object",

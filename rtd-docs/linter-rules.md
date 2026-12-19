@@ -15,4 +15,4 @@ Running `node bin/storyboard-kit.mjs lint <storyboard.json>` scores each script 
 | `dialogue-speaker-present` | Warning | Confirms speech/thought speakers are listed in `shot.characters` (or marked as off-screen/narration) |
 | `continuity-anchor-detail` & `camera-monotony` | Warning / Info | Rejects vague checks (`same`, `ok`, `正常`) and flags 3+ consecutive identical camera shots |
 
-Try loading the built-in intentionally broken storyboard in the [Interactive Web Workbench](https://yaogengzhu.github.io/manye-storyboard-kit/) to see all rules trigger live in the browser.
+Try loading the built-in intentionally broken storyboard in the [Interactive Web Workbench](https://zzvictorz.github.io/manye-storyboard-kit/) to see all rules trigger live in the browser.

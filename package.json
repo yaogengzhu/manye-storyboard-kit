@@ -5,13 +5,13 @@
   "type": "module",
   "license": "MIT",
   "author": "Manye AI (https://manye.cc)",
-  "homepage": "https://yaogengzhu.github.io/manye-storyboard-kit/",
+  "homepage": "https://zzvictorz.github.io/manye-storyboard-kit/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yaogengzhu/manye-storyboard-kit.git"
+    "url": "https://github.com/zzVictorz/manye-storyboard-kit.git"
   },
   "bugs": {
-    "url": "https://github.com/yaogengzhu/manye-storyboard-kit/issues"
+    "url": "https://github.com/zzVictorz/manye-storyboard-kit/issues"
   },
   "bin": {
     "storyboard-kit": "./bin/storyboard-kit.mjs"

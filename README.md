@@ -6,12 +6,12 @@
 
 **开源 · 零依赖 CLI · 在线交互工作台 · LLM 提示词包 · AI Agent Skill**
 
-[English README](./README.en.md) · [**在线免费试用工作台 (GitHub Pages)**](https://yaogengzhu.github.io/manye-storyboard-kit/) · [漫页AI 官网](https://manye.cc/) · [3366 款漫画画风图鉴](https://manye.cc/comic-styles) · [免费创作教程](https://manye.cc/learn)
+[English README](./README.en.md) · [**在线免费试用工作台 (GitHub Pages)**](https://zzvictorz.github.io/manye-storyboard-kit/) · [漫页AI 官网](https://manye.cc/) · [3366 款漫画画风图鉴](https://manye.cc/comic-styles) · [免费创作教程](https://manye.cc/learn)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141c19.svg?style=flat-square)](./LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-3c873a?style=flat-square&logo=node.js&logoColor=white)](./package.json)
-[![CI](https://github.com/yaogengzhu/manye-storyboard-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/yaogengzhu/manye-storyboard-kit/actions/workflows/ci.yml)
-[![Interactive Workbench](https://img.shields.io/badge/Live_Demo-GitHub_Pages-c9f352?style=flat-square&labelColor=141c19)](https://yaogengzhu.github.io/manye-storyboard-kit/)
+[![CI](https://github.com/zzVictorz/manye-storyboard-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/zzVictorz/manye-storyboard-kit/actions/workflows/ci.yml)
+[![Interactive Workbench](https://img.shields.io/badge/Live_Demo-GitHub_Pages-c9f352?style=flat-square&labelColor=141c19)](https://zzvictorz.github.io/manye-storyboard-kit/)
 
 </div>
 
@@ -26,7 +26,7 @@
 - **📐 开放 JSON Schema 规范**：[`character-bible.schema.json`](./schemas/character-bible.schema.json)（固定视觉锚点 vs 剧情临时状态分离）+ [`storyboard.schema.json`](./schemas/storyboard.schema.json)（标准 8 字段分镜结构）。
 - **🔍 零依赖分镜 Linter CLI**：`storyboard-kit lint` 自动执行 **10 项漫画连续性与可读性体检**（抓出多动作堆叠、未登记角色、离屏说话人、超长气泡、空泛连续性检查与景别单调）。
 - **⚡ 多引擎提示词编译器**：`storyboard-kit compile` 自动把角色定妆卡的 `fixedTraits` 注入每一镜，一键输出适配 **中文生图 / Midjourney / Flux / ComfyUI JSON** 的正负向提示词。
-- **🌐 零安装在线交互工作台**：打开 [**GitHub Pages 在线工作台**](https://yaogengzhu.github.io/manye-storyboard-kit/) 即可浏览器本地编辑、实时看体检得分与抓错演示、一键导出 JSON / Markdown / 飞书 Excel CSV。
+- **🌐 零安装在线交互工作台**：打开 [**GitHub Pages 在线工作台**](https://zzvictorz.github.io/manye-storyboard-kit/) 即可浏览器本地编辑、实时看体检得分与抓错演示、一键导出 JSON / Markdown / 飞书 Excel CSV。
 - **🤖 5 套 LLM 系统提示词 + AI Agent Skill**：开箱即用于 ChatGPT / Claude / DeepSeek / Kimi，并提供可直接安装给 Claude Code / Cursor / Codex 的 [`SKILL.md`](./skills/storyboard-kit/SKILL.md)。
 
 ---
@@ -57,7 +57,7 @@
 ## <a id="quick-start"></a>30 秒上手 CLI（零第三方依赖，仅需 Node.js ≥ 18）
 
 ```bash
-git clone https://github.com/yaogengzhu/manye-storyboard-kit.git
+git clone https://github.com/zzVictorz/manye-storyboard-kit.git
 cd manye-storyboard-kit
 
 # 1. 对分镜脚本运行 10 项连续性与规范体检
@@ -76,7 +76,7 @@ node bin/storyboard-kit.mjs export examples/02-rainy-platform/storyboard.json --
 node bin/storyboard-kit.mjs init ./my-chapter-01
 ```
 
-不想克隆仓库？直接打开 [**在线交互工作台（GitHub Pages）**](https://yaogengzhu.github.io/manye-storyboard-kit/)，点击「`⚠️ 载入缺陷样例`」即可亲眼看到 Linter 如何在生图前拦下 6 类高频翻车问题。
+不想克隆仓库？直接打开 [**在线交互工作台（GitHub Pages）**](https://zzvictorz.github.io/manye-storyboard-kit/)，点击「`⚠️ 载入缺陷样例`」即可亲眼看到 Linter 如何在生图前拦下 6 类高频翻车问题。
 
 ---
 
@@ -150,6 +150,6 @@ node bin/storyboard-kit.mjs init ./my-chapter-01
 ## 官方文档与技术延伸阅读
 
 - **Read the Docs 完整技术文档**：[manye-storyboard-kit.readthedocs.io](https://manye-storyboard-kit.readthedocs.io/en/latest/)
-- **工程实战长文（DEV.to）**：[为什么多格 AI 漫画容易跨页换脸及 8 字段 Linter 设计](https://dev.to/yaogengzhu/why-multi-panel-ai-comics-break-consistency-and-the-zero-dependency-8-field-storyboard-linter-we-33gl) ｜ [从结构化 JSON 编译多引擎漫画提示词与 Agent Skill](https://dev.to/yaogengzhu/compiling-multi-engine-ai-comic-prompts-midjourney-flux-comfyui-from-structured-json-3ffe)
-- **公开分镜规范速查**：[HackMD 在线规范](https://hackmd.io/@yaogengzhu/manye-storyboard-kit) ｜ [Telegraph 技术概览](https://telegra.ph/Manye-Storyboard-Kit-8-Field-AI-Comic-Storyboard-Spec--Zero-Dependency-Continuity-Linter-12-18) ｜ [GitHub Gist 起始模板](https://gist.github.com/yaogengzhu/6d69cb8c97b020c0c9e27f863bb574dc)
-- **在线运行与开源目录**：[StackBlitz 实时沙盒](https://stackblitz.com/github/yaogengzhu/manye-storyboard-kit) ｜ [LibHunt 开源页](https://www.libhunt.com/r/manye-storyboard-kit) ｜ [AgentSkill.sh 技能页](https://agentskill.sh/@yaogengzhu/storyboard-kit)
+- **技术指南** · [分镜连续性检查规则](./rtd-docs/linter-rules.md) ｜ [多引擎提示词编译](./rtd-docs/prompt-compiler.md)
+- **公开分镜规范速查**：[HackMD 在线规范](https://hackmd.io/T17KCpuKT-CaA3B2bVnLPw) ｜ [Telegraph 技术概览](https://telegra.ph/Manye-Storyboard-Kit-8-Field-AI-Comic-Storyboard-Spec--Zero-Dependency-Continuity-Linter-12-18) ｜ [GitHub Gist 起始模板](https://gist.github.com/zzVictorz/6d69cb8c97b020c0c9e27f863bb574dc)
+- **在线运行与工具**：[StackBlitz 实时沙盒](https://stackblitz.com/github/zzVictorz/manye-storyboard-kit) ｜ [LibHunt 开源页](https://www.libhunt.com/r/manye-storyboard-kit) ｜ [Agent Skill 安装与用法](./rtd-docs/agent-skill.md)

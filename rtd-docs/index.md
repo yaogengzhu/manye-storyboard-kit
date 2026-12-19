@@ -9,14 +9,14 @@ Created and maintained by the team behind **[Manye AI (漫页AI)](https://manye.
 - **Online Novel-to-Comic Studio**: [https://manye.cc/](https://manye.cc/)
 - **366 Comic Styles Gallery**: [https://manye.cc/comic-styles](https://manye.cc/comic-styles)
 - **Free No-Login Creation Guides**: [https://manye.cc/learn](https://manye.cc/learn)
-- **Interactive Browser Workbench (GitHub Pages)**: [https://yaogengzhu.github.io/manye-storyboard-kit/](https://yaogengzhu.github.io/manye-storyboard-kit/)
+- **Interactive Browser Workbench (GitHub Pages)**: [https://zzvictorz.github.io/manye-storyboard-kit/](https://zzvictorz.github.io/manye-storyboard-kit/)
 - **Free Online Prompt Builder**: [https://manye.cc/tools/comic-prompt-builder](https://manye.cc/tools/comic-prompt-builder)
-- **Source Code (MIT)**: [https://github.com/yaogengzhu/manye-storyboard-kit](https://github.com/yaogengzhu/manye-storyboard-kit)
+- **Source Code (MIT)**: [https://github.com/zzVictorz/manye-storyboard-kit](https://github.com/zzVictorz/manye-storyboard-kit)
 
 ## Quick Start (Node.js ≥ 18, Zero Dependencies)
 
 ```bash
-git clone https://github.com/yaogengzhu/manye-storyboard-kit.git
+git clone https://github.com/zzVictorz/manye-storyboard-kit.git
 cd manye-storyboard-kit
 
 # 1. Run all 10 continuity and readability checks

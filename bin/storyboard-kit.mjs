@@ -21,7 +21,7 @@ Style presets:
   ${Object.keys(STYLE_PRESETS).join(', ')}
 
 Online Workbench & Guides:
-  Interactive Demo: https://yaogengzhu.github.io/manye-storyboard-kit/
+  Interactive Demo: https://zzvictorz.github.io/manye-storyboard-kit/
   Manye AI:     https://manye.cc/
 `;
 
